@@ -46,54 +46,42 @@ let markersData = [];
 let userLocation = null;
 let markerObjects = [];
 
+const SOURCE_LABELS = {
+  europark: "EuroPark",
+  snabb: "Snabb",
+  yhisteenused: "Ühisteenused"
+};
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 // Preload data
 async function preloadData() {
-  const euro = await fetch("https://mlp.ee/parking/europark.json").then(r=>r.json()).catch(()=>({paringzones:[]}));
-  const euroParkData = euro.paringzones||[];
-
-  const snabb = await fetch("https://mlp.ee/parking/snabb_detail.json").then(r=>r.json()).catch(()=>[]);
-
-  const yh = await fetch("https://mlp.ee/parking/yhisteenused.json").then(r=>r.json()).catch(()=>({items:[]})).then(d=>d.items||[]);
-  const yhDetail = await fetch("https://mlp.ee/parking/yhisteenused_detail.json").then(r=>r.json()).catch(()=>[]);
-
-  const yhDetailMap = new Map();
-  yhDetail.forEach(d=>yhDetailMap.set(String(d.id), d));
+  const data = await fetch("https://mlp.ee/parking/parking.json").then(r=>r.json()).catch(()=>[]);
 
   markersData = [];
 
-  euroParkData.forEach(z=>{
-    markersData.push({
-      title: z.name,
-      price: z.price_list ? z.price_list.map(p=>`${p.period_name_long}: ${p.amount_w_vat/100} ${p.currency}`).join(", ") : "",
-      lat: parseFloat(z.latitude),
-      lng: parseFloat(z.longitude),
-      source: "EuroPark",
-      polygons: z.geojson?.features?.filter(f=>f.geometry.type==="Polygon").map(f=>({path: f.geometry.coordinates[0].map(c=>({lat:c[1], lng:c[0]}))})) || []
-    });
-  });
+  (Array.isArray(data) ? data : []).forEach(z=>{
+    if(typeof z.lat !== "number" || typeof z.lng !== "number") return;
+    const priceText = (z.prices || [])
+      .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
+      .filter(Boolean)
+      .join(", ");
 
-  snabb.forEach(z=>{
     markersData.push({
-      title: z.Name,
-      price: `Half hour: ${z.HalfHourPrice} ${z.Currency}, 24h: ${z.Price24h} ${z.Currency}`,
-      lat: z.Latitude,
-      lng: z.Longitude,
-      source: "Snabb",
-      polygons: z.Polygons || []
-    });
-  });
-
-  yh.forEach(z=>{
-    const detail = yhDetailMap.get(String(z.id));
-    let priceText = "";
-    if(detail && detail.prices) priceText = detail.prices.map(p=>`${p.duration}: ${p.price}`).join(", ");
-    markersData.push({
-      title: z.title,
+      title: z.name || z.address || z.code || z.id,
       price: priceText,
       lat: z.lat,
       lng: z.lng,
-      source: "Ühisteenused",
-      polygons: z.areas ? z.areas.map(a=>({path:a.points.map(p=>({lat:p.lat,lng:p.lng}))})) : []
+      source: SOURCE_LABELS[z.source] || z.source,
+      polygons: (z.polygons || []).map(ring => ({
+        path: ring.map(pt => ({ lat: pt[0], lng: pt[1] }))
+      }))
     });
   });
 }
@@ -152,7 +140,7 @@ function updateNearby() {
     tr.addEventListener("click", ()=>{
       map.panTo({lat: m.lat, lng: m.lng});
       map.setZoom(17);
-      infoWindow.setContent(`<b>${m.title}</b><br>${m.price}<br><i>${m.source}</i>`);
+      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}<br><i>${escapeHtml(m.source)}</i>`);
       infoWindow.setPosition({lat: m.lat, lng: m.lng});
       infoWindow.open(map);
     });
@@ -183,7 +171,7 @@ function updateNearby() {
     });
 
     marker.addListener("click", ()=>{
-      infoWindow.setContent(`<b>${m.title}</b><br>${m.price}<br><i>${m.source}</i>`);
+      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}<br><i>${escapeHtml(m.source)}</i>`);
       infoWindow.open(map, marker);
     });
 

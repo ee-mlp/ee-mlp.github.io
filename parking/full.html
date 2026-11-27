@@ -86,10 +86,15 @@ const layers = {
   yhisteenused: { markers: [], polygons: [], visible: true }
 };
 
-let euroParkData = [];
-let snabbDetailData = [];
-let yhisteenusedData = [];
-let yhisteenusedDetailMap = new Map();
+let parkingData = [];
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 // Fetch & cache helper
 async function fetchAndCache(url,key,maxAge=3600000){
@@ -107,16 +112,8 @@ async function fetchAndCache(url,key,maxAge=3600000){
 }
 
 async function preloadData(){
-  const euro = await fetchAndCache("https://mlp.ee/parking/europark.json","cache_europark");
-  euroParkData = euro?.paringzones||[];
-
-  snabbDetailData = await fetchAndCache("https://mlp.ee/parking/snabb_detail.json","cache_snabb_detail")||[];
-
-  const yh = await fetchAndCache("https://mlp.ee/parking/yhisteenused.json","cache_yhisteenused");
-  yhisteenusedData = yh?.items||[];
-
-  const yhDetail = await fetchAndCache("https://mlp.ee/parking/yhisteenused_detail.json","cache_yhisteenused_detail")||[];
-  yhDetail.forEach(d=>yhisteenusedDetailMap.set(String(d.id),d));
+  const data = await fetchAndCache("https://mlp.ee/parking/parking.json","cache_parking_v1");
+  parkingData = Array.isArray(data) ? data : [];
 }
 
 // Create SVG "P" marker
@@ -150,52 +147,30 @@ function setLayerVisible(layer,visible){
   if(globalClusterer) globalClusterer.repaint();
 }
 
-// EuroPark markers
-function createEuroParkMarkers(){
-  euroParkData.forEach(zone=>{
-    const marker=createParkingMarker(parseFloat(zone.latitude),parseFloat(zone.longitude),"europark");
-    addMarkerToLayer("europark",marker);
+function createParkingMarkers(){
+  parkingData.forEach(zone=>{
+    if(typeof zone.lat !== "number" || typeof zone.lng !== "number" || !layers[zone.source]) return;
+    const marker=createParkingMarker(zone.lat,zone.lng,zone.source);
+    addMarkerToLayer(zone.source,marker);
     marker.addListener("click",()=>{
-      let html=`<b>${zone.name}</b><br>${zone.address}<br>`;
-      if(zone.price_list) {
+      let html=`<b>${escapeHtml(zone.name || zone.code || zone.id)}</b><br>`;
+      if(zone.address) html+=`${escapeHtml(zone.address)}<br>`;
+      if(zone.opened) html+=`<b>Avatud:</b> ${escapeHtml(zone.opened)}<br>`;
+      if(zone.prices && zone.prices.length){
         html+="<b>Prices:</b><br>";
-        zone.price_list.forEach(p=>html+=`${p.period_name_long}: ${p.amount_w_vat/100} ${p.currency}<br>`);
+        zone.prices.forEach(p=>{
+          const label = p.duration ? `${escapeHtml(p.duration)}: ` : "";
+          const val = p.raw || (p.amount != null ? `${p.amount} ${zone.currency || "EUR"}` : "");
+          html+=`${label}${escapeHtml(val)}<br>`;
+        });
+      }
+      if(zone.monthly_passes && zone.monthly_passes.length){
+        zone.monthly_passes.forEach(p=>{
+          html+=`<b>${escapeHtml(p.name)}:</b> ${escapeHtml(p.price)} ${escapeHtml(zone.currency || "EUR")}<br>`;
+        });
       }
       infoWindow.setContent(html);
       infoWindow.open(map,marker);
-    });
-  });
-}
-
-// Snabb markers
-function createSnabbMarkers(){
-  snabbDetailData.forEach(zone=>{
-    const marker=createParkingMarker(zone.Latitude,zone.Longitude,"snabb");
-    addMarkerToLayer("snabb",marker);
-    marker.addListener("click",()=>{
-      let html=`<b>${zone.Name}</b><br>${zone.AddressText}<br>`;
-      html+=`<b>Half hour:</b> ${zone.HalfHourPrice} ${zone.Currency}<br>`;
-      html+=`<b>24h:</b> ${zone.Price24h} ${zone.Currency}<br>`;
-      if(zone.MonthlyPasses) zone.MonthlyPasses.forEach(p=>html+=`<b>${p.Name}:</b> ${p.Price} ${zone.Currency}<br>`);
-      infoWindow.setContent(html);
-      infoWindow.open(map,marker);
-    });
-  });
-}
-
-// Yhisteenused markers
-function createYhisteenusedMarkers(){
-  yhisteenusedData.forEach(zone=>{
-    const marker=createParkingMarker(zone.lat,zone.lng,"yhisteenused");
-    addMarkerToLayer("yhisteenused",marker);
-    marker.addListener("click",()=>{
-      const detail=yhisteenusedDetailMap.get(String(zone.id));
-      if(detail){
-        let html=`<b>${zone.title}</b><br>${zone.address}<br>`;
-        detail.prices.forEach(p=>html+=`<b>${p.duration}:</b> ${p.price}<br>`);
-        infoWindow.setContent(html);
-        infoWindow.open(map,marker);
-      }
     });
   });
 }
@@ -211,9 +186,7 @@ async function initMap(){
   
   await preloadData();
   
-  createEuroParkMarkers();
-  createSnabbMarkers();
-  createYhisteenusedMarkers();
+  createParkingMarkers();
   
   globalClusterer=new markerClusterer.MarkerClusterer({map});
   Object.values(layers).forEach(layer=>layer.markers.forEach(m=>globalClusterer.addMarker(m)));
