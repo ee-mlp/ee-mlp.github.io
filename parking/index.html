@@ -49,7 +49,8 @@ let markerObjects = [];
 const SOURCE_LABELS = {
   europark: "EuroPark",
   snabb: "Snabb",
-  yhisteenused: "Ühisteenused"
+  yhisteenused: "Ühisteenused",
+  ulemistecity: "Ülemiste City"
 };
 
 function escapeHtml(str) {
@@ -76,6 +77,9 @@ async function preloadData() {
     markersData.push({
       title: z.name || z.address || z.code || z.id,
       price: priceText,
+      occupancy: z.occupancy && z.occupancy.free != null && z.occupancy.total != null
+        ? `${z.occupancy.free}/${z.occupancy.total} free`
+        : "",
       lat: z.lat,
       lng: z.lng,
       source: SOURCE_LABELS[z.source] || z.source,
@@ -140,7 +144,8 @@ function updateNearby() {
     tr.addEventListener("click", ()=>{
       map.panTo({lat: m.lat, lng: m.lng});
       map.setZoom(17);
-      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}<br><i>${escapeHtml(m.source)}</i>`);
+      const occ = m.occupancy ? `<br><b>Spaces:</b> ${escapeHtml(m.occupancy)}` : "";
+      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}${occ}<br><i>${escapeHtml(m.source)}</i>`);
       infoWindow.setPosition({lat: m.lat, lng: m.lng});
       infoWindow.open(map);
     });
@@ -150,6 +155,7 @@ function updateNearby() {
     // Marker with white/black P and 25% bigger
     const color = m.source === "EuroPark" ? "black"
                 : m.source === "Snabb" ? "#d4a500"
+                : m.source === "Ülemiste City" ? "#2e7d32"
                 : "blue";
     const labelColor = m.source === "Snabb" ? "black" : "white";
 
@@ -171,7 +177,8 @@ function updateNearby() {
     });
 
     marker.addListener("click", ()=>{
-      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}<br><i>${escapeHtml(m.source)}</i>`);
+      const occ = m.occupancy ? `<br><b>Spaces:</b> ${escapeHtml(m.occupancy)}` : "";
+      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}${occ}<br><i>${escapeHtml(m.source)}</i>`);
       infoWindow.open(map, marker);
     });
 

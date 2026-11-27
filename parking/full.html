@@ -68,7 +68,8 @@ html, body { height: 100%; margin: 0; padding: 0; }
 <div id="layers-control">
   <label><input type="checkbox" id="europarkToggle" checked> EuroPark</label><br>
   <label><input type="checkbox" id="snabbToggle" checked> Snabb</label><br>
-  <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label>
+  <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label><br>
+  <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label>
   <div class="version">Version: v0.3.5</div>
 </div>
 
@@ -83,7 +84,8 @@ let userLocationMarker = null;
 const layers = {
   europark: { markers: [], polygons: [], visible: true },
   snabb: { markers: [], polygons: [], visible: true },
-  yhisteenused: { markers: [], polygons: [], visible: true }
+  yhisteenused: { markers: [], polygons: [], visible: true },
+  ulemistecity: { markers: [], polygons: [], visible: true }
 };
 
 let parkingData = [];
@@ -118,7 +120,7 @@ async function preloadData(){
 
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
-  const colors = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF" };
+  const colors = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32" };
 
   return new google.maps.Marker({
     position: {lat,lng},
@@ -155,6 +157,9 @@ function createParkingMarkers(){
     marker.addListener("click",()=>{
       let html=`<b>${escapeHtml(zone.name || zone.code || zone.id)}</b><br>`;
       if(zone.address) html+=`${escapeHtml(zone.address)}<br>`;
+      if(zone.occupancy && zone.occupancy.free != null && zone.occupancy.total != null){
+        html+=`<b>Vabu kohti:</b> ${zone.occupancy.free} / ${zone.occupancy.total}<br>`;
+      }
       if(zone.opened) html+=`<b>Avatud:</b> ${escapeHtml(zone.opened)}<br>`;
       if(zone.prices && zone.prices.length){
         html+="<b>Prices:</b><br>";
@@ -195,6 +200,7 @@ async function initMap(){
   document.getElementById("europarkToggle").addEventListener("change",e=>setLayerVisible("europark",e.target.checked));
   document.getElementById("snabbToggle").addEventListener("change",e=>setLayerVisible("snabb",e.target.checked));
   document.getElementById("yhisteenusedToggle").addEventListener("change",e=>setLayerVisible("yhisteenused",e.target.checked));
+  document.getElementById("ulemistecityToggle").addEventListener("change",e=>setLayerVisible("ulemistecity",e.target.checked));
 
   // Address search box
   const input = document.getElementById("search-box");
