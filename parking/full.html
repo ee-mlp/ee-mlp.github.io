@@ -111,6 +111,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
     <label><input type="checkbox" id="yhisteenusedToggle" checked><span class="provider-dot" style="background:#1E90FF"></span> Yhisteenused</label>
     <label><input type="checkbox" id="ulemistecityToggle" checked><span class="provider-dot" style="background:#2E7D32"></span> Ülemiste City</label>
     <label><input type="checkbox" id="tallinnToggle" checked><span class="provider-dot" style="background:#7B1FA2"></span> Tallinn</label>
+    <label><input type="checkbox" id="tallinnPrToggle" checked><span class="provider-dot" style="background:#0288D1"></span> Pargi ja Reisi</label>
     <label><input type="checkbox" id="tartuToggle" checked><span class="provider-dot" style="background:#00838F"></span> Tartu</label>
     <label><input type="checkbox" id="parnuToggle" checked><span class="provider-dot" style="background:#E65100"></span> Pärnu</label>
     <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
@@ -132,6 +133,7 @@ const layers = {
   yhisteenused: { markers: [], polygons: [], visible: true },
   ulemistecity: { markers: [], polygons: [], visible: true },
   tallinn: { markers: [], polygons: [], visible: true },
+  tallinn_pr: { markers: [], polygons: [], visible: true },
   tartu: { markers: [], polygons: [], visible: true },
   parnu: { markers: [], polygons: [], visible: true }
 };
@@ -204,7 +206,7 @@ async function preloadData(){
   setStatus("");
 }
 
-const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32", tallinn:"#7B1FA2", tartu:"#00838F", parnu:"#E65100" };
+const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32", tallinn:"#7B1FA2", tallinn_pr:"#0288D1", tartu:"#00838F", parnu:"#E65100" };
 
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
@@ -371,7 +373,7 @@ async function initMap(){
   try {
     const saved = JSON.parse(localStorage.getItem("parkimine_full_layers") || "null");
     if (saved) {
-      const toggleIds = { europark:"europarkToggle", snabb:"snabbToggle", yhisteenused:"yhisteenusedToggle", ulemistecity:"ulemistecityToggle", tallinn:"tallinnToggle", tartu:"tartuToggle", parnu:"parnuToggle" };
+      const toggleIds = { europark:"europarkToggle", snabb:"snabbToggle", yhisteenused:"yhisteenusedToggle", ulemistecity:"ulemistecityToggle", tallinn:"tallinnToggle", tallinn_pr:"tallinnPrToggle", tartu:"tartuToggle", parnu:"parnuToggle" };
       Object.keys(toggleIds).forEach(k => {
         if (typeof saved[k] === "boolean") {
           layers[k].visible = saved[k];
@@ -411,6 +413,7 @@ async function initMap(){
   document.getElementById("yhisteenusedToggle").addEventListener("change",e=>setLayerVisible("yhisteenused",e.target.checked));
   document.getElementById("ulemistecityToggle").addEventListener("change",e=>setLayerVisible("ulemistecity",e.target.checked));
   document.getElementById("tallinnToggle").addEventListener("change",e=>setLayerVisible("tallinn",e.target.checked));
+  document.getElementById("tallinnPrToggle").addEventListener("change",e=>setLayerVisible("tallinn_pr",e.target.checked));
   document.getElementById("tartuToggle").addEventListener("change",e=>setLayerVisible("tartu",e.target.checked));
   document.getElementById("parnuToggle").addEventListener("change",e=>setLayerVisible("parnu",e.target.checked));
 
