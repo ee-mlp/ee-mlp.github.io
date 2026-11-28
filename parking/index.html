@@ -26,14 +26,18 @@
     #filter-box { flex: 1 1 160px; min-width: 140px; }
 
     #lot-list { flex: 1; overflow-y: auto; }
+    #results-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; font-size: 11px; color: #5f6368; background: #fff; border-bottom: 1px solid #e8eaed; flex-shrink: 0; }
+    #clear-filters-btn { display: none; padding: 2px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #1a73e8; font-size: 11px; cursor: pointer; }
+    #clear-filters-btn:hover { background: #f1f3f4; }
     .lot-card { padding: 7px 10px; border-bottom: 1px solid #e8eaed; cursor: pointer; transition: background-color 0.12s; }
-    .lot-card:hover { background-color: #f1f5fe; }
+    .lot-card:hover, .lot-card:focus-visible { background-color: #f1f5fe; outline: none; }
     .lot-card.active { background-color: #d2e3fc; }
     .lot-line1 { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13px; }
     .lot-title { font-weight: 600; color: #202124; text-decoration: none; }
     .lot-title:hover { text-decoration: underline; }
     .lot-line2 { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: #5f6368; }
-    .lot-meta { margin-left: auto; white-space: nowrap; }
+    .lot-meta { margin-left: auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+    .provider-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .empty-state { padding: 24px 12px; text-align: center; color: #5f6368; font-size: 13px; }
 
     .badge { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 600; vertical-align: middle; }
@@ -43,7 +47,7 @@
     .badge-occ-low { background: #fff8e1; color: #e65100; }
     .badge-occ-full { background: #fdecea; color: #b71c1c; }
 
-    .iw-wrap { font-size: 13px; line-height: 1.45; max-width: 260px; }
+    .iw-wrap { font-size: 13px; line-height: 1.45; max-width: 260px; max-height: 180px; overflow-y: auto; }
     .iw-nav { margin-top: 6px; display: flex; gap: 10px; }
     .iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
 
@@ -52,9 +56,10 @@
       #map { flex: none; height: 45%; width: 100%; }
       #sidebar { width: 100%; height: 55%; border-right: none; border-top: 1px solid #dadce0; }
       #controls-bar { padding: 6px 8px; gap: 5px; font-size: 12px; }
-      #controls-bar input[type="text"], #controls-bar select, #controls-bar button, #full-map-link { padding: 4px 6px; font-size: 12px; }
+      #controls-bar input[type="text"], #controls-bar select, #controls-bar button, #full-map-link { padding: 6px 8px; min-height: 36px; font-size: 12px; }
+      #controls-bar label { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 4px; }
       #search-box { font-size: 16px; padding: 8px 12px; }
-      .lot-card { padding: 6px 8px; }
+      .lot-card { padding: 8px 10px; }
       .lot-line1 { font-size: 12px; }
       .lot-line2 { font-size: 10.5px; }
     }
@@ -63,18 +68,18 @@
 <body>
 
 <div id="status-banner"></div>
-<input id="search-box" type="text" placeholder="Search address...">
+<input id="search-box" type="text" placeholder="Search address..." aria-label="Search address">
 
 <div id="main-layout">
   <div id="sidebar">
     <div id="controls-bar">
-      <input id="filter-box" type="text" placeholder="Filter name, code, address...">
-      <select id="radius-select" title="Search radius">
+      <input id="filter-box" type="text" placeholder="Filter name, code, address..." aria-label="Filter by name, code, or address">
+      <select id="radius-select" title="Search radius" aria-label="Search radius">
         <option value="500">500 m</option>
         <option value="1000" selected>1 km</option>
         <option value="2000">2 km</option>
       </select>
-      <select id="provider-select" title="Provider">
+      <select id="provider-select" title="Provider" aria-label="Filter by provider">
         <option value="all">All providers</option>
         <option value="EuroPark">EuroPark</option>
         <option value="Snabb">Snabb</option>
@@ -84,10 +89,14 @@
         <option value="Tartu">Tartu</option>
         <option value="Pärnu">Pärnu</option>
       </select>
-      <label><input type="checkbox" id="free-only"> Free time</label>
+      <label><input type="checkbox" id="free-only" aria-label="Free time only"> Free time</label>
       <button id="search-area-btn" type="button">Search map center</button>
       <button id="locate-btn" type="button">📍 My location</button>
       <a id="full-map-link" href="full.html">🗺️ Full map</a>
+    </div>
+    <div id="results-bar">
+      <span id="results-count"></span>
+      <button id="clear-filters-btn" type="button">Clear filters</button>
     </div>
     <div id="lot-list"></div>
   </div>
@@ -103,6 +112,7 @@
   let markerObjects = [];
   let activeCard = null;
   let activePolygons = [];
+  let dataUpdatedAt = "";
 
   const SOURCE_LABELS = {
     europark: "EuroPark",
@@ -175,6 +185,8 @@
     try {
       const res = await fetch("https://mlp.ee/parking/parking.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const lm = res.headers.get("Last-Modified");
+      dataUpdatedAt = lm ? new Date(lm).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
       data = await res.json();
       setStatus("");
     } catch (err) {
@@ -194,6 +206,7 @@
         .filter(Boolean);
 
       markersData.push({
+        rawSource: z.source,
         code: z.code || "",
         title: z.name || z.address || z.code || z.id,
         address: z.address || "",
@@ -247,6 +260,12 @@
       .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
       .sort((a, b) => a.distance - b.distance);
 
+    const hasFilters = Boolean(query || provider !== "all" || freeOnly);
+    const radiusLabel = maxDist >= 1000 ? `${maxDist / 1000} km` : `${maxDist} m`;
+    const updatedSuffix = dataUpdatedAt ? ` · Updated ${dataUpdatedAt}` : "";
+    document.getElementById("results-count").textContent = `${nearby.length} ${nearby.length === 1 ? "lot" : "lots"} within ${radiusLabel}${updatedSuffix}`;
+    document.getElementById("clear-filters-btn").style.display = hasFilters ? "inline-block" : "none";
+
     if (nearby.length === 0) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
@@ -256,20 +275,24 @@
     }
 
     nearby.forEach(m => {
+      const isZone = m.rawSource === "tallinn" || m.rawSource === "parnu";
+      const baseFillOpacity = isZone ? 0.1 : 0.2;
       const card = document.createElement("div");
       card.className = "lot-card";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
       const lotPolygons = [];
 
       function selectLot(panToLot) {
         if (activeCard) activeCard.classList.remove("active");
-        activePolygons.forEach(p => p.setOptions({ strokeWeight: 2, fillOpacity: 0.2 }));
+        activePolygons.forEach(p => p.setOptions({ strokeWeight: 2, fillOpacity: p._baseOpacity ?? 0.2 }));
         card.classList.add("active");
         activeCard = card;
-        lotPolygons.forEach(p => p.setOptions({ strokeWeight: 4, fillOpacity: 0.45 }));
+        lotPolygons.forEach(p => p.setOptions({ strokeWeight: 4, fillOpacity: Math.min(0.45, (p._baseOpacity ?? 0.2) + 0.2) }));
         activePolygons = lotPolygons;
         if (panToLot) {
           map.panTo({ lat: m.lat, lng: m.lng });
-          map.setZoom(17);
+          if (!isZone) map.setZoom(17);
         }
       }
 
@@ -308,30 +331,42 @@
         freeSpan.textContent = `${m.freeMinutes} min free`;
         line2.appendChild(freeSpan);
       }
+      const color = SOURCE_COLORS[m.source] || "blue";
       const metaSpan = document.createElement("span");
       metaSpan.className = "lot-meta";
-      metaSpan.textContent = `${Math.round(m.distance)} m · ${m.source}`;
+      const dotSpan = document.createElement("span");
+      dotSpan.className = "provider-dot";
+      dotSpan.style.backgroundColor = color;
+      metaSpan.appendChild(dotSpan);
+      metaSpan.appendChild(document.createTextNode(`${Math.round(m.distance)} m · ${m.source}`));
       line2.appendChild(metaSpan);
 
       card.appendChild(line1);
       card.appendChild(line2);
-      card.addEventListener("click", () => {
+      function activateCard() {
         selectLot(true);
         infoWindow.setContent(buildInfoHtml(m));
         infoWindow.setPosition({ lat: m.lat, lng: m.lng });
         infoWindow.open(map);
+      }
+      card.addEventListener("click", activateCard);
+      card.addEventListener("keydown", e => {
+        if (e.target === link) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          activateCard();
+        }
       });
       listEl.appendChild(card);
 
-      const color = SOURCE_COLORS[m.source] || "blue";
       const labelColor = m.source === "Snabb" ? "black" : "white";
 
       const svgMarker = {
         path: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z",
         fillColor: color,
-        fillOpacity: 1,
+        fillOpacity: isZone ? 0.75 : 1,
         strokeWeight: 0,
-        scale: 1.5 * 1.25,
+        scale: isZone ? 1.15 : 1.5 * 1.25,
         anchor: new google.maps.Point(12, 24),
         labelOrigin: new google.maps.Point(12, 10)
       };
@@ -339,8 +374,9 @@
       const marker = new google.maps.Marker({
         position: { lat: m.lat, lng: m.lng },
         map,
+        zIndex: isZone ? 1 : 5,
         icon: svgMarker,
-        label: { text: "P", color: labelColor, fontSize: "12px", fontWeight: "bold" }
+        label: { text: "P", color: labelColor, fontSize: isZone ? "10px" : "12px", fontWeight: "bold" }
       });
 
       marker.addListener("click", () => {
@@ -357,11 +393,20 @@
           const polygon = new google.maps.Polygon({
             paths: path,
             strokeColor: color,
-            strokeOpacity: 0.8,
+            strokeOpacity: isZone ? 0.6 : 0.8,
             strokeWeight: 2,
             fillColor: color,
-            fillOpacity: 0.2,
+            fillOpacity: baseFillOpacity,
+            zIndex: isZone ? 1 : 2,
             map
+          });
+          polygon._baseOpacity = baseFillOpacity;
+          polygon.addListener("click", e => {
+            selectLot(false);
+            card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            infoWindow.setContent(buildInfoHtml(m));
+            infoWindow.setPosition(e.latLng);
+            infoWindow.open(map);
           });
           lotPolygons.push(polygon);
           markerObjects.push(polygon);
@@ -371,6 +416,25 @@
   }
 
   async function initMap() {
+    function savePrefs() {
+      try {
+        localStorage.setItem("parkimine_index_prefs", JSON.stringify({
+          radius: document.getElementById("radius-select").value,
+          provider: document.getElementById("provider-select").value,
+          freeOnly: document.getElementById("free-only").checked
+        }));
+      } catch {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("parkimine_index_prefs") || "null");
+      if (saved) {
+        if (saved.radius) document.getElementById("radius-select").value = saved.radius;
+        if (saved.provider) document.getElementById("provider-select").value = saved.provider;
+        if (typeof saved.freeOnly === "boolean") document.getElementById("free-only").checked = saved.freeOnly;
+      }
+    } catch {}
+
     await preloadData();
 
     const params = new URLSearchParams(window.location.search);
@@ -447,9 +511,16 @@
     }
 
     document.getElementById("filter-box").addEventListener("input", updateNearby);
-    document.getElementById("radius-select").addEventListener("change", updateNearby);
-    document.getElementById("provider-select").addEventListener("change", updateNearby);
-    document.getElementById("free-only").addEventListener("change", updateNearby);
+    document.getElementById("radius-select").addEventListener("change", () => { savePrefs(); updateNearby(); });
+    document.getElementById("provider-select").addEventListener("change", () => { savePrefs(); updateNearby(); });
+    document.getElementById("free-only").addEventListener("change", () => { savePrefs(); updateNearby(); });
+    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+      document.getElementById("filter-box").value = "";
+      document.getElementById("provider-select").value = "all";
+      document.getElementById("free-only").checked = false;
+      savePrefs();
+      updateNearby();
+    });
     document.getElementById("search-area-btn").addEventListener("click", () => {
       userLocation = map.getCenter();
       updateNearby();

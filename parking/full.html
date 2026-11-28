@@ -15,14 +15,31 @@ html, body { height: 100%; margin: 0; padding: 0; }
   left: 10px;
   z-index: 10;
   background: rgba(255,255,255,0.95);
-  padding: 8px;
+  padding: 8px 10px;
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   font-family: Arial, sans-serif;
   font-size: 14px;
 }
-#layers-control div.version { font-size: 12px; color: #555; margin-top: 4px; }
-#nearby-list-link { display: inline-block; margin-top: 6px; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #202124; text-decoration: none; font-size: 13px; }
+#layers-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #202124;
+}
+#layers-body { margin-top: 4px; }
+#layers-control.collapsed #layers-body { display: none; }
+#layers-control label { display: flex; align-items: center; gap: 6px; padding: 3px 0; cursor: pointer; }
+.provider-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+#layers-control div.version { font-size: 11px; color: #555; margin-top: 4px; }
+#nearby-list-link { display: inline-block; margin-top: 6px; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #202124; text-decoration: none; font-size: 13px; }
 #nearby-list-link:hover { background: #f5f5f5; }
 
 /* Search box */
@@ -46,6 +63,8 @@ html, body { height: 100%; margin: 0; padding: 0; }
   width: 48px;
   height: 48px;
   background:white;
+  border:none;
+  padding:0;
   border-radius:50%;
   box-shadow:0 2px 6px rgba(0,0,0,0.3);
   cursor:pointer;
@@ -56,9 +75,10 @@ html, body { height: 100%; margin: 0; padding: 0; }
 }
 
 @media(max-width:600px){
-  #layers-control { font-size:12px; padding:6px; }
+  #layers-control { font-size:13px; padding:6px 8px; }
+  #layers-control label { padding: 5px 0; }
   #search-box { font-size:16px; padding:8px 12px; }
-  #geolocate-btn { width:40px; height:40px; font-size:20px; }
+  #geolocate-btn { width:44px; height:44px; font-size:20px; }
 }
 .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
 .badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
@@ -66,7 +86,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
 .badge-occ-ok { background: #e8f5e9; color: #1b5e20; }
 .badge-occ-low { background: #fff8e1; color: #e65100; }
 .badge-occ-full { background: #fdecea; color: #b71c1c; }
-.iw-wrap { font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-width: 260px; }
+.iw-wrap { font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-width: 260px; max-height: 200px; overflow-y: auto; }
 .iw-nav { margin-top: 6px; display: flex; gap: 10px; }
 .iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
 #status-banner { display: none; position: absolute; top: 56px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 6px 12px; border-radius: 6px; font-family: Arial, sans-serif; font-size: 13px; background: rgba(232,240,254,0.96); color: #1967d2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
@@ -77,19 +97,22 @@ html, body { height: 100%; margin: 0; padding: 0; }
 <body>
 
 <div id="status-banner"></div>
-<input id="search-box" type="text" placeholder="Search address">
-<div id="geolocate-btn">📍</div>
+<input id="search-box" type="text" placeholder="Search address" aria-label="Search address">
+<button type="button" id="geolocate-btn" aria-label="Use my location">📍</button>
 
 <div id="layers-control">
-  <label><input type="checkbox" id="europarkToggle" checked> EuroPark</label><br>
-  <label><input type="checkbox" id="snabbToggle" checked> Snabb</label><br>
-  <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label><br>
-  <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label><br>
-  <label><input type="checkbox" id="tallinnToggle" checked> Tallinn</label><br>
-  <label><input type="checkbox" id="tartuToggle" checked> Tartu</label><br>
-  <label><input type="checkbox" id="parnuToggle" checked> Pärnu</label><br>
-  <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
-  <div class="version">Version: v0.3.5</div>
+  <button type="button" id="layers-toggle-btn" aria-expanded="true">Layers ▾</button>
+  <div id="layers-body">
+    <label><input type="checkbox" id="europarkToggle" checked><span class="provider-dot" style="background:#000"></span> EuroPark</label>
+    <label><input type="checkbox" id="snabbToggle" checked><span class="provider-dot" style="background:#FFD700"></span> Snabb</label>
+    <label><input type="checkbox" id="yhisteenusedToggle" checked><span class="provider-dot" style="background:#1E90FF"></span> Yhisteenused</label>
+    <label><input type="checkbox" id="ulemistecityToggle" checked><span class="provider-dot" style="background:#2E7D32"></span> Ülemiste City</label>
+    <label><input type="checkbox" id="tallinnToggle" checked><span class="provider-dot" style="background:#7B1FA2"></span> Tallinn</label>
+    <label><input type="checkbox" id="tartuToggle" checked><span class="provider-dot" style="background:#00838F"></span> Tartu</label>
+    <label><input type="checkbox" id="parnuToggle" checked><span class="provider-dot" style="background:#E65100"></span> Pärnu</label>
+    <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
+    <div class="version" id="version-info">Version: v0.3.5</div>
+  </div>
 </div>
 
 <div id="map"></div>
@@ -146,19 +169,21 @@ async function fetchAndCache(url,key,maxAge=3600000){
     const cached = localStorage.getItem(key);
     if(cached){
       const parsed = JSON.parse(cached);
-      if(Date.now()-parsed.timestamp<maxAge) return parsed.data;
+      if(Date.now()-parsed.timestamp<maxAge) return parsed;
     }
     const res = await fetch(url);
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    localStorage.setItem(key, JSON.stringify({data, timestamp:Date.now()}));
-    return data;
+    const payload = {data, timestamp:Date.now()};
+    localStorage.setItem(key, JSON.stringify(payload));
+    return payload;
   }catch(e){console.error("Fetch/cache error:",e); return null;}
 }
 
 async function preloadData(){
   setStatus("Loading parking data...");
-  const data = await fetchAndCache("https://mlp.ee/parking/parking.json","cache_parking_v1");
+  const cached = await fetchAndCache("https://mlp.ee/parking/parking.json","cache_parking_v1");
+  const data = cached && cached.data;
   if (!Array.isArray(data)) {
     parkingData = [];
     setStatus("Failed to load parking data.", true, async () => {
@@ -169,6 +194,10 @@ async function preloadData(){
     return;
   }
   parkingData = data;
+  if (cached.timestamp) {
+    const t = new Date(cached.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("version-info").textContent = `v0.3.5 · Updated ${t}`;
+  }
   setStatus("");
 }
 
@@ -176,16 +205,21 @@ const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF",
 
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
+  const isZone = layer === "tallinn" || layer === "parnu";
+  const size = isZone ? 28 : 40;
+  const textColor = layer === "snabb" ? "#000" : "#fff";
+  const fontSize = isZone ? 13 : 18;
   return new google.maps.Marker({
     position: {lat,lng},
+    zIndex: isZone ? 1 : 5,
     icon: {
       url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40">
-          <circle cx="20" cy="20" r="20" fill="${LAYER_COLORS[layer]}" />
-          <text x="20" y="26" font-size="18" font-weight="bold" text-anchor="middle" fill="white">P</text>
+        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="20" fill="${LAYER_COLORS[layer]}" fill-opacity="${isZone ? 0.75 : 1}" />
+          <text x="20" y="26" font-size="${fontSize}" font-weight="bold" text-anchor="middle" fill="${textColor}">P</text>
         </svg>
       `),
-      scaledSize: new google.maps.Size(40,40),
+      scaledSize: new google.maps.Size(size,size),
     }
   });
 }
@@ -215,6 +249,11 @@ function setLayerVisible(layer,visible){
     });
     globalClusterer.addMarkers(visibleMarkers);
   }
+  try {
+    const state = {};
+    Object.keys(layers).forEach(k => { state[k] = layers[k].visible; });
+    localStorage.setItem("parkimine_full_layers", JSON.stringify(state));
+  } catch {}
 }
 
 function formatOccupancyBadge(occ) {
@@ -229,7 +268,7 @@ function createParkingMarkers(){
     if(typeof zone.lat !== "number" || typeof zone.lng !== "number" || !layers[zone.source]) return;
     const marker=createParkingMarker(zone.lat,zone.lng,zone.source);
     addMarkerToLayer(zone.source,marker);
-    marker.addListener("click",()=>{
+    function buildZoneInfoHtml() {
       const codeBadge = zone.code ? `<span class="badge badge-code">${escapeHtml(zone.code)}</span>` : "";
       let html=`<div class="iw-wrap">${codeBadge}<b>${escapeHtml(zone.name || zone.code || zone.id)}</b><br>`;
       if(zone.address) html+=`${escapeHtml(zone.address)}<br>`;
@@ -254,22 +293,33 @@ function createParkingMarkers(){
         });
       }
       html+=`<div class="iw-nav"><a href="https://www.google.com/maps/dir/?api=1&destination=${zone.lat},${zone.lng}" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=${zone.lat},${zone.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>`;
-      infoWindow.setContent(html);
+      return html;
+    }
+
+    marker.addListener("click",()=>{
+      infoWindow.setContent(buildZoneInfoHtml());
       infoWindow.open(map,marker);
     });
 
     if(Array.isArray(zone.polygons)){
       const color = LAYER_COLORS[zone.source] || "#000";
+      const isZone = zone.source === "tallinn" || zone.source === "parnu";
       zone.polygons.forEach(ring=>{
         const path = ring.map(pt=>({lat:pt[0],lng:pt[1]}));
         const polygon = new google.maps.Polygon({
           paths: path,
           strokeColor: color,
-          strokeOpacity: 0.8,
+          strokeOpacity: isZone ? 0.6 : 0.8,
           strokeWeight: 2,
           fillColor: color,
-          fillOpacity: 0.2,
+          fillOpacity: isZone ? 0.1 : 0.2,
+          zIndex: isZone ? 1 : 2,
           map: null
+        });
+        polygon.addListener("click", e => {
+          infoWindow.setContent(buildZoneInfoHtml());
+          infoWindow.setPosition(e.latLng);
+          infoWindow.open(map);
         });
         layers[zone.source].polygons.push(polygon);
       });
@@ -300,12 +350,40 @@ async function initMap(){
   });
   infoWindow=new google.maps.InfoWindow();
   
+  try {
+    const saved = JSON.parse(localStorage.getItem("parkimine_full_layers") || "null");
+    if (saved) {
+      const toggleIds = { europark:"europarkToggle", snabb:"snabbToggle", yhisteenused:"yhisteenusedToggle", ulemistecity:"ulemistecityToggle", tallinn:"tallinnToggle", tartu:"tartuToggle", parnu:"parnuToggle" };
+      Object.keys(toggleIds).forEach(k => {
+        if (typeof saved[k] === "boolean") {
+          layers[k].visible = saved[k];
+          document.getElementById(toggleIds[k]).checked = saved[k];
+        }
+      });
+    }
+  } catch {}
+
+  const layersCtrl = document.getElementById("layers-control");
+  const layersToggleBtn = document.getElementById("layers-toggle-btn");
+  if (isMobile) {
+    layersCtrl.classList.add("collapsed");
+    layersToggleBtn.textContent = "Layers ▴";
+    layersToggleBtn.setAttribute("aria-expanded", "false");
+  }
+  layersToggleBtn.addEventListener("click", () => {
+    const collapsed = layersCtrl.classList.toggle("collapsed");
+    layersToggleBtn.textContent = collapsed ? "Layers ▴" : "Layers ▾";
+    layersToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+  });
+
   await preloadData();
   
   createParkingMarkers();
   
   globalClusterer=new markerClusterer.MarkerClusterer({map});
-  Object.values(layers).forEach(layer=>layer.markers.forEach(m=>globalClusterer.addMarker(m)));
+  Object.values(layers).forEach(layer=>{
+    if(layer.visible) layer.markers.forEach(m=>globalClusterer.addMarker(m));
+  });
   map.addListener("zoom_changed", updatePolygonsVisibility);
   updatePolygonsVisibility();
 
