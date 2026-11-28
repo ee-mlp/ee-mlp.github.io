@@ -268,6 +268,32 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  function pointInRing(lat, lng, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i].lat, yi = ring[i].lng;
+      const xj = ring[j].lat, yj = ring[j].lng;
+      const intersect = ((yi > lng) !== (yj > lng)) && (lat < (xj - xi) * (lng - yi) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function lotDistance(userLat, userLng, m) {
+    let best = haversine(userLat, userLng, m.lat, m.lng);
+    if ((m.rawSource === "tallinn" || m.rawSource === "parnu") && Array.isArray(m.polygons)) {
+      for (const poly of m.polygons) {
+        const ring = poly.path || [];
+        if (ring.length >= 3 && pointInRing(userLat, userLng, ring)) return 0;
+        for (const pt of ring) {
+          const d = haversine(userLat, userLng, pt.lat, pt.lng);
+          if (d < best) best = d;
+        }
+      }
+    }
+    return best;
+  }
+
   function updateNearby() {
     if (!userLocation) return;
     const listEl = document.getElementById("lot-list");
@@ -276,8 +302,10 @@
     markerObjects.forEach(m => m.setMap(null));
     markerObjects = [];
 
+    const uLat = userLocation.lat();
+    const uLng = userLocation.lng();
     markersData.forEach(m => {
-      m.distance = haversine(userLocation.lat(), userLocation.lng(), m.lat, m.lng);
+      m.distance = lotDistance(uLat, uLng, m);
     });
 
     const maxDist = parseInt(document.getElementById("radius-select").value, 10) || 1000;
