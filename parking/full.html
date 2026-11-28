@@ -307,6 +307,9 @@ function createParkingMarkers(){
     if(Array.isArray(zone.polygons)){
       const color = LAYER_COLORS[zone.source] || "#000";
       const isZone = zone.source === "tallinn" || zone.source === "parnu";
+      const zoneZ = (zone.name && zone.name.includes("Keskväljaku"))
+        ? 4
+        : ({ VANALINN: 4, "SÜDALINN": 3, PVANALINN: 3, PIRITA: 2, PRAND: 2, KESKLINN: 1, PKESKLINN: 1 }[zone.code]) || 1;
       zone.polygons.forEach(ring=>{
         const path = ring.map(pt=>({lat:pt[0],lng:pt[1]}));
         const polygon = new google.maps.Polygon({
@@ -316,7 +319,7 @@ function createParkingMarkers(){
           strokeWeight: 2,
           fillColor: color,
           fillOpacity: isZone ? 0.1 : 0.2,
-          zIndex: isZone ? 1 : 2,
+          zIndex: isZone ? zoneZ : 5,
           map: null
         });
         polygon.addListener("click", e => {

@@ -288,6 +288,9 @@
 
     nearby.forEach(m => {
       const isZone = m.rawSource === "tallinn" || m.rawSource === "parnu";
+      const zoneZ = (m.title && m.title.includes("Keskväljaku"))
+        ? 4
+        : ({ VANALINN: 4, "SÜDALINN": 3, PVANALINN: 3, PIRITA: 2, PRAND: 2, KESKLINN: 1, PKESKLINN: 1 }[m.code]) || 1;
       const baseFillOpacity = isZone ? 0.1 : 0.2;
       const card = document.createElement("div");
       card.className = "lot-card";
@@ -409,7 +412,7 @@
             strokeWeight: 2,
             fillColor: color,
             fillOpacity: baseFillOpacity,
-            zIndex: isZone ? 1 : 2,
+            zIndex: isZone ? zoneZ : 5,
             map
           });
           polygon._baseOpacity = baseFillOpacity;
