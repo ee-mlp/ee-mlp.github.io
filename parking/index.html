@@ -1,64 +1,28 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<title>Tallinn Parking Nearby v0.3.3</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-html, body { height: 100%; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-#map { height: 50%; width: 100%; }
-#search-container { padding: 10px; text-align: center; }
-#search-box { width: 90%; max-width: 400px; padding: 8px; font-size: 16px; border-radius: 4px; border: 1px solid #ccc; }
-#table-container { height: 50%; overflow-y: auto; padding: 10px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 6px; border-bottom: 1px solid #ccc; text-align: left; }
-th { background: #f0f0f0; }
-tr:hover { background-color: #eef; cursor: pointer; }
-tr.active { background-color: #d2e3fc; }
-a { text-decoration: none; color: inherit; }
-#controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
-#controls-bar input[type="text"], #controls-bar select, #controls-bar button { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
-#controls-bar button { background: #fff; cursor: pointer; }
-#controls-bar button:hover, #full-map-link:hover { background: #f5f5f5; }
-#full-map-link { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; display: inline-block; }
-#filter-box { flex: 1 1 160px; max-width: 240px; }
-.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
-.badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
-.badge-free { background: #e3f2fd; color: #0d47a1; margin-left: 4px; }
-.badge-occ-ok { background: #e8f5e9; color: #1b5e20; margin-left: 4px; }
-.badge-occ-low { background: #fff8e1; color: #e65100; margin-left: 4px; }
-.badge-occ-full { background: #fdecea; color: #b71c1c; margin-left: 4px; }
-.iw-wrap { font-size: 13px; line-height: 1.45; max-width: 260px; }
-.iw-nav { margin-top: 6px; display: flex; gap: 10px; }
-.iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
-#status-banner { display: none; padding: 8px 12px; font-size: 13px; text-align: center; background: #e8f0fe; color: #1967d2; }
-#status-banner.error { background: #fdecea; color: #b71c1c; }
-#status-banner button { margin-left: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; font-size: 12px; }
-#mobile-view-toggle { display: none; }
-@media (max-width: 768px) {
-  body { display: flex; flex-direction: column; height: 100%; }
-  #mobile-view-toggle { display: flex; gap: 6px; padding: 6px 10px; background: #f8f9fa; border-bottom: 1px solid #ddd; }
-  #mobile-view-toggle button { flex: 1; padding: 7px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-  #mobile-view-toggle button.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
-  body.view-map #map { flex: 1; height: auto; display: block; }
-  body.view-map #table-container { display: none; }
-  body.view-list #map { display: none; }
-  body.view-list #table-container { flex: 1; height: auto; display: block; }
-}
-</style>
-</head>
-<body class="view-map">
+  <meta charset="utf-8">
+  <title>Tallinn Parking Nearby v0.3.3</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-<div id="status-banner"></div>
-<div id="mobile-view-toggle">
-  <button id="show-map-btn" class="active" type="button">Map</button>
-  <button id="show-list-btn" type="button">List</button>
-</div>
-<div id="search-container">
-  <input id="search-box" type="text" placeholder="Search address...">
-</div>
+    #map {
+      height: 50%;
+      width: 100%;
+    }
 
-<div id="map"></div>
+    #search-container {
+      padding: 10px;
+      text-align: center;
+    }
 
 <div id="table-container">
   <div id="controls-bar">
@@ -74,6 +38,7 @@ a { text-decoration: none; color: inherit; }
       <option value="Snabb">Snabb</option>
       <option value="Ühisteenused">Ühisteenused</option>
       <option value="Ülemiste City">Ülemiste City</option>
+      <option value="Tallinn">Tallinn</option>
     </select>
     <label><input type="checkbox" id="free-only"> Free time</label>
     <button id="search-area-btn" type="button">Search map center</button>
@@ -93,386 +58,613 @@ a { text-decoration: none; color: inherit; }
   </table>
 </div>
 
-<script>
-let map;
-let infoWindow;
-let markersData = [];
-let userLocation = null;
-let userMarker = null;
-let markerObjects = [];
-let activeRow = null;
-let activePolygons = [];
+    #table-container {
+      height: 50%;
+      overflow-y: auto;
+      padding: 10px;
+    }
 
 const SOURCE_LABELS = {
   europark: "EuroPark",
   snabb: "Snabb",
   yhisteenused: "Ühisteenused",
-  ulemistecity: "Ülemiste City"
+  ulemistecity: "Ülemiste City",
+  tallinn: "Tallinn"
 };
 
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+    th,
+    td {
+      padding: 6px;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
 
-function formatOccupancyBadge(occ) {
-  if (!occ || occ.free == null || occ.total == null) return "";
-  const ratio = occ.total > 0 ? occ.free / occ.total : 0;
-  const cls = occ.free === 0 ? "badge-occ-full" : (ratio < 0.15 ? "badge-occ-low" : "badge-occ-ok");
-  return `<span class="badge ${cls}">${occ.free}/${occ.total} free</span>`;
-}
+    th {
+      background: #f0f0f0;
+    }
 
-function buildInfoHtml(m) {
-  const codeBadge = m.code ? `<span class="badge badge-code">${escapeHtml(m.code)}</span>` : "";
-  const occBadge = formatOccupancyBadge(m.occupancy);
-  const occTime = m.occupancy && m.occupancy.updated_at ? ` <small>(${escapeHtml(m.occupancy.updated_at)})</small>` : "";
-  const freeBadge = m.freeMinutes > 0 ? `<span class="badge badge-free">${m.freeMinutes} min free</span>` : "";
-  const pricesHtml = m.pricesHtml ? `<div style="margin-top:4px">${m.pricesHtml}</div>` : "";
-  const navHtml = `<div class="iw-nav"><a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=${m.lat},${m.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div>`;
-  return `<div class="iw-wrap">${codeBadge}<b>${escapeHtml(m.title)}</b>${m.address ? `<br>${escapeHtml(m.address)}` : ""}${(occBadge || freeBadge) ? `<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>` : ""}${pricesHtml}<div style="margin-top:4px;color:#555"><i>${escapeHtml(m.source)}</i></div>${navHtml}</div>`;
-}
+    tr:hover {
+      background-color: #eef;
+      cursor: pointer;
+    }
 
-function setStatus(message, isError = false, onRetry = null) {
-  const banner = document.getElementById("status-banner");
-  if (!message) {
-    banner.style.display = "none";
-    banner.textContent = "";
-    banner.classList.remove("error");
-    return;
-  }
-  banner.style.display = "block";
-  banner.classList.toggle("error", isError);
-  banner.textContent = message;
-  if (onRetry) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "Retry";
-    btn.addEventListener("click", onRetry);
-    banner.appendChild(btn);
-  }
-}
+    tr.active {
+      background-color: #d2e3fc;
+    }
 
-// Preload data
-async function preloadData() {
-  setStatus("Loading parking data...");
-  let data;
-  try {
-    const res = await fetch("https://mlp.ee/parking/parking.json");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    data = await res.json();
-    setStatus("");
-  } catch (err) {
-    console.error("Failed to load parking.json:", err);
-    setStatus("Failed to load parking data.", true, async () => {
-      await preloadData();
-      updateNearby();
-    });
-    return;
-  }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-  markersData = [];
+    #controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
 
-  (Array.isArray(data) ? data : []).forEach(z=>{
-    if(typeof z.lat !== "number" || typeof z.lng !== "number") return;
-    const priceItems = (z.prices || [])
-      .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
-      .filter(Boolean);
+    #controls-bar input[type="text"],
+    #controls-bar select,
+    #controls-bar button {
+      padding: 5px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
+    }
 
-    markersData.push({
-      code: z.code || "",
-      title: z.name || z.address || z.code || z.id,
-      address: z.address || "",
-      shortPrice: priceItems[0] || "",
-      pricesHtml: priceItems.map(p => escapeHtml(p)).join("<br>"),
-      freeMinutes: z.free_minutes || 0,
-      occupancy: z.occupancy || null,
-      lat: z.lat,
-      lng: z.lng,
-      source: SOURCE_LABELS[z.source] || z.source,
-      polygons: (z.polygons || []).map(ring => ({
-        path: ring.map(pt => ({ lat: pt[0], lng: pt[1] }))
-      }))
-    });
-  });
-}
+    #controls-bar button {
+      background: #fff;
+      cursor: pointer;
+    }
 
-// Haversine distance
-function haversine(lat1, lng1, lat2, lng2) {
-  const R = 6371000;
-  const toRad = x => x*Math.PI/180;
-  const dLat = toRad(lat2-lat1);
-  const dLng = toRad(lng2-lng1);
-  const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
-  const c = 2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-  return R*c;
-}
+    #controls-bar button:hover,
+    #full-map-link:hover {
+      background: #f5f5f5;
+    }
 
-// Update table and map markers
-function updateNearby() {
-  if(!userLocation) return;
-  const tbody = document.querySelector("#markers-table tbody");
-  tbody.innerHTML = "";
+    #full-map-link {
+      padding: 5px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 13px;
+      background: #fff;
+      display: inline-block;
+    }
 
-  // Clear previous markers/polygons
-  markerObjects.forEach(m=>m.setMap(null));
-  markerObjects = [];
+    #filter-box {
+      flex: 1 1 160px;
+      max-width: 240px;
+    }
 
-  markersData.forEach(m=>{
-    m.distance = haversine(userLocation.lat(), userLocation.lng(), m.lat, m.lng);
-  });
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
 
-  const maxDist = parseInt(document.getElementById("radius-select").value, 10) || 1000;
-  const provider = document.getElementById("provider-select").value;
-  const freeOnly = document.getElementById("free-only").checked;
-  const query = document.getElementById("filter-box").value.trim().toLowerCase();
+    .badge-code {
+      background: #e8eaed;
+      color: #202124;
+      margin-right: 6px;
+      font-family: monospace;
+    }
 
-  activeRow = null;
-  activePolygons = [];
+    .badge-free {
+      background: #e3f2fd;
+      color: #0d47a1;
+      margin-left: 4px;
+    }
 
-  const nearby = markersData
-    .filter(m => m.distance <= maxDist)
-    .filter(m => provider === "all" || m.source === provider)
-    .filter(m => !freeOnly || m.freeMinutes > 0)
-    .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
-    .sort((a,b)=>a.distance-b.distance);
+    .badge-occ-ok {
+      background: #e8f5e9;
+      color: #1b5e20;
+      margin-left: 4px;
+    }
 
-  if (nearby.length === 0) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.colSpan = 4;
-    td.style.textAlign = "center";
-    td.style.color = "#666";
-    td.textContent = markersData.length ? "No parking lots match your filters." : "No parking data loaded.";
-    tr.appendChild(td);
-    tbody.appendChild(tr);
-  }
+    .badge-occ-low {
+      background: #fff8e1;
+      color: #e65100;
+      margin-left: 4px;
+    }
 
-  nearby.forEach(m=>{
-    const tr = document.createElement("tr");
-    const lotPolygons = [];
+    .badge-occ-full {
+      background: #fdecea;
+      color: #b71c1c;
+      margin-left: 4px;
+    }
 
-    function selectLot(panToLot) {
-      if (activeRow) activeRow.classList.remove("active");
-      activePolygons.forEach(p => p.setOptions({ strokeWeight: 2, fillOpacity: 0.2 }));
-      tr.classList.add("active");
-      activeRow = tr;
-      lotPolygons.forEach(p => p.setOptions({ strokeWeight: 4, fillOpacity: 0.45 }));
-      activePolygons = lotPolygons;
-      if (panToLot) {
-        map.panTo({lat: m.lat, lng: m.lng});
-        map.setZoom(17);
+    .iw-wrap {
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 260px;
+    }
+
+    .iw-nav {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .iw-nav a {
+      color: #1a73e8;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    #status-banner {
+      display: none;
+      padding: 8px 12px;
+      font-size: 13px;
+      text-align: center;
+      background: #e8f0fe;
+      color: #1967d2;
+    }
+
+    #status-banner.error {
+      background: #fdecea;
+      color: #b71c1c;
+    }
+
+    #status-banner button {
+      margin-left: 8px;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      background: #fff;
+      color: inherit;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    #mobile-view-toggle {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      #map {
+        height: 45%;
       }
-    }
 
-    const titleCell = document.createElement("td");
-    if (m.code) {
-      const codeSpan = document.createElement("span");
-      codeSpan.className = "badge badge-code";
-      codeSpan.textContent = m.code;
-      titleCell.appendChild(codeSpan);
-    }
-    const link = document.createElement("a");
-    link.textContent = m.title;
-    link.href = `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}`;
-    link.target = "_blank";
-    link.rel = "noopener";
-    titleCell.appendChild(link);
-    if (m.occupancy && m.occupancy.free != null && m.occupancy.total != null) {
-      const occWrap = document.createElement("span");
-      occWrap.innerHTML = formatOccupancyBadge(m.occupancy);
-      titleCell.appendChild(occWrap);
-    }
-
-    const priceCell = document.createElement("td");
-    priceCell.textContent = m.shortPrice;
-    if (m.freeMinutes > 0) {
-      const freeSpan = document.createElement("span");
-      freeSpan.className = "badge badge-free";
-      freeSpan.textContent = `${m.freeMinutes} min free`;
-      priceCell.appendChild(freeSpan);
-    }
-
-    const distanceCell = document.createElement("td");
-    distanceCell.textContent = Math.round(m.distance);
-
-    const sourceCell = document.createElement("td");
-    sourceCell.textContent = m.source;
-
-    tr.appendChild(titleCell);
-    tr.appendChild(priceCell);
-    tr.appendChild(distanceCell);
-    tr.appendChild(sourceCell);
-
-    tr.addEventListener("click", ()=>{
-      selectLot(true);
-      infoWindow.setContent(buildInfoHtml(m));
-      infoWindow.setPosition({lat: m.lat, lng: m.lng});
-      infoWindow.open(map);
-    });
-
-    tbody.appendChild(tr);
+      #table-container {
+        height: 55%;
+        padding: 6px;
+        box-sizing: border-box;
+      }
 
     // Marker with white/black P and 25% bigger
     const color = m.source === "EuroPark" ? "black"
                 : m.source === "Snabb" ? "#d4a500"
                 : m.source === "Ülemiste City" ? "#2e7d32"
+                : m.source === "Tallinn" ? "#7b1fa2"
                 : "blue";
     const labelColor = m.source === "Snabb" ? "black" : "white";
 
-    const svgMarker = {
-      path: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z",
-      fillColor: color,
-      fillOpacity: 1,
-      strokeWeight: 0,
-      scale: 1.5 * 1.25,  // 25% bigger
-      anchor: new google.maps.Point(12,24),
-      labelOrigin: new google.maps.Point(12,10)
+      #controls-bar input[type="text"],
+      #controls-bar select,
+      #controls-bar button,
+      #full-map-link {
+        padding: 4px 6px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="status-banner"></div>
+  <div id="search-container">
+    <input id="search-box" type="text" placeholder="Search address...">
+  </div>
+
+  <div id="map"></div>
+
+  <div id="table-container">
+    <div id="controls-bar">
+      <input id="filter-box" type="text" placeholder="Filter name, code, address...">
+      <select id="radius-select" title="Search radius">
+        <option value="500">500 m</option>
+        <option value="1000" selected>1 km</option>
+        <option value="2000">2 km</option>
+      </select>
+      <select id="provider-select" title="Provider">
+        <option value="all">All providers</option>
+        <option value="EuroPark">EuroPark</option>
+        <option value="Snabb">Snabb</option>
+        <option value="Ühisteenused">Ühisteenused</option>
+        <option value="Ülemiste City">Ülemiste City</option>
+      </select>
+      <label><input type="checkbox" id="free-only"> Free time</label>
+      <button id="search-area-btn" type="button">Search map center</button>
+      <button id="locate-btn" type="button">📍 My location</button>
+      <a id="full-map-link" href="full.html">🗺️ Full map</a>
+    </div>
+    <table id="markers-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Distance (m)</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    let map;
+    let infoWindow;
+    let markersData = [];
+    let userLocation = null;
+    let userMarker = null;
+    let markerObjects = [];
+    let activeRow = null;
+    let activePolygons = [];
+
+    const SOURCE_LABELS = {
+      europark: "EuroPark",
+      snabb: "Snabb",
+      yhisteenused: "Ühisteenused",
+      ulemistecity: "Ülemiste City"
     };
 
-    const marker = new google.maps.Marker({
-      position: {lat: m.lat, lng: m.lng},
-      map,
-      icon: svgMarker,
-      label: { text:"P", color: labelColor, fontSize:"12px", fontWeight:"bold" }
-    });
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    marker.addListener("click", ()=>{
-      selectLot(false);
-      tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      infoWindow.setContent(buildInfoHtml(m));
-      infoWindow.open(map, marker);
-    });
+    function formatOccupancyBadge(occ) {
+      if (!occ || occ.free == null || occ.total == null) return "";
+      const ratio = occ.total > 0 ? occ.free / occ.total : 0;
+      const cls = occ.free === 0 ? "badge-occ-full" : (ratio < 0.15 ? "badge-occ-low" : "badge-occ-ok");
+      return `<span class="badge ${cls}">${occ.free}/${occ.total} free</span>`;
+    }
 
-    markerObjects.push(marker);
+    function buildInfoHtml(m) {
+      const codeBadge = m.code ? `<span class="badge badge-code">${escapeHtml(m.code)}</span>` : "";
+      const occBadge = formatOccupancyBadge(m.occupancy);
+      const occTime = m.occupancy && m.occupancy.updated_at ? ` <small>(${escapeHtml(m.occupancy.updated_at)})</small>` : "";
+      const freeBadge = m.freeMinutes > 0 ? `<span class="badge badge-free">${m.freeMinutes} min free</span>` : "";
+      const pricesHtml = m.pricesHtml ? `<div style="margin-top:4px">${m.pricesHtml}</div>` : "";
+      const navHtml = `<div class="iw-nav"><a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=${m.lat},${m.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div>`;
+      return `<div class="iw-wrap">${codeBadge}<b>${escapeHtml(m.title)}</b>${m.address ? `<br>${escapeHtml(m.address)}` : ""}${(occBadge || freeBadge) ? `<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>` : ""}${pricesHtml}<div style="margin-top:4px;color:#555"><i>${escapeHtml(m.source)}</i></div>${navHtml}</div>`;
+    }
 
-    // Draw polygons
-    if(m.polygons && Array.isArray(m.polygons)){
-      m.polygons.forEach(poly=>{
-        const path = poly.path.map(p=>({lat: p.latitude || p.lat, lng: p.longitude || p.lng}));
-        const polygon = new google.maps.Polygon({
-          paths: path,
-          strokeColor: color,
-          strokeOpacity: 0.8,
-          strokeWeight: 2,
-          fillColor: color,
-          fillOpacity: 0.2,
-          map: map
+    function setStatus(message, isError = false, onRetry = null) {
+      const banner = document.getElementById("status-banner");
+      if (!message) {
+        banner.style.display = "none";
+        banner.textContent = "";
+        banner.classList.remove("error");
+        return;
+      }
+      banner.style.display = "block";
+      banner.classList.toggle("error", isError);
+      banner.textContent = message;
+      if (onRetry) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "Retry";
+        btn.addEventListener("click", onRetry);
+        banner.appendChild(btn);
+      }
+    }
+
+    // Preload data
+    async function preloadData() {
+      setStatus("Loading parking data...");
+      let data;
+      try {
+        const res = await fetch("https://mlp.ee/parking/parking.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+        setStatus("");
+      } catch (err) {
+        console.error("Failed to load parking.json:", err);
+        setStatus("Failed to load parking data.", true, async () => {
+          await preloadData();
+          updateNearby();
         });
-        lotPolygons.push(polygon);
-        markerObjects.push(polygon);
+        return;
+      }
+
+      markersData = [];
+
+      (Array.isArray(data) ? data : []).forEach(z => {
+        if (typeof z.lat !== "number" || typeof z.lng !== "number") return;
+        const priceItems = (z.prices || [])
+          .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
+          .filter(Boolean);
+
+        markersData.push({
+          code: z.code || "",
+          title: z.name || z.address || z.code || z.id,
+          address: z.address || "",
+          shortPrice: priceItems[0] || "",
+          pricesHtml: priceItems.map(p => escapeHtml(p)).join("<br>"),
+          freeMinutes: z.free_minutes || 0,
+          occupancy: z.occupancy || null,
+          lat: z.lat,
+          lng: z.lng,
+          source: SOURCE_LABELS[z.source] || z.source,
+          polygons: (z.polygons || []).map(ring => ({
+            path: ring.map(pt => ({ lat: pt[0], lng: pt[1] }))
+          }))
+        });
       });
     }
-  });
-}
 
-// Initialize map
-async function initMap() {
-  await preloadData();
+    // Haversine distance
+    function haversine(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = x => x * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
 
-  const params = new URLSearchParams(window.location.search);
-  const qLat = parseFloat(params.get("lat"));
-  const qLng = parseFloat(params.get("lng"));
-  const qZoom = parseInt(params.get("z"), 10);
-  const hasQueryPos = Number.isFinite(qLat) && Number.isFinite(qLng);
+    // Update table and map markers
+    function updateNearby() {
+      if (!userLocation) return;
+      const tbody = document.querySelector("#markers-table tbody");
+      tbody.innerHTML = "";
 
-  map = new google.maps.Map(document.getElementById("map"), {
-    center: hasQueryPos ? {lat: qLat, lng: qLng} : {lat: 59.437, lng: 24.753},
-    zoom: Number.isFinite(qZoom) ? qZoom : 13
-  });
+      // Clear previous markers/polygons
+      markerObjects.forEach(m => m.setMap(null));
+      markerObjects = [];
 
-  document.getElementById("full-map-link").addEventListener("click", (e)=>{
-    const c = map.getCenter();
-    e.currentTarget.href = `full.html?lat=${c.lat().toFixed(6)}&lng=${c.lng().toFixed(6)}&z=${map.getZoom()}`;
-  });
+      markersData.forEach(m => {
+        m.distance = haversine(userLocation.lat(), userLocation.lng(), m.lat, m.lng);
+      });
 
-  infoWindow = new google.maps.InfoWindow();
+      const maxDist = parseInt(document.getElementById("radius-select").value, 10) || 1000;
+      const provider = document.getElementById("provider-select").value;
+      const freeOnly = document.getElementById("free-only").checked;
+      const query = document.getElementById("filter-box").value.trim().toLowerCase();
 
-  const input = document.getElementById("search-box");
-  const searchBox = new google.maps.places.SearchBox(input);
-  map.controls[google.maps.ControlPosition.TOP_CENTER].push(input);
+      activeRow = null;
+      activePolygons = [];
 
-  searchBox.addListener("places_changed", () => {
-    const places = searchBox.getPlaces();
-    if(!places || !places.length) return;
-    const p = places[0];
-    if(!p.geometry) return;
-    userLocation = p.geometry.location;
-    map.panTo(userLocation);
-    map.setZoom(16);
-    updateNearby();
-  });
+      const nearby = markersData
+        .filter(m => m.distance <= maxDist)
+        .filter(m => provider === "all" || m.source === provider)
+        .filter(m => !freeOnly || m.freeMinutes > 0)
+        .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
+        .sort((a, b) => a.distance - b.distance);
 
-  function updateUserMarker(loc) {
-    if (userMarker) userMarker.setMap(null);
-    userMarker = new google.maps.Marker({
-      position: loc,
-      map,
-      title: "You are here",
-      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "red", fillOpacity:1, strokeColor:"white", strokeWeight:2 }
-    });
-  }
+      if (nearby.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.style.textAlign = "center";
+        td.style.color = "#666";
+        td.textContent = markersData.length ? "No parking lots match your filters." : "No parking data loaded.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
 
-  function locateMe() {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(pos=>{
-      userLocation = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
-      map.panTo(userLocation);
-      map.setZoom(16);
-      updateUserMarker(userLocation);
-      updateNearby();
-    }, ()=>{
-      if (!userLocation) {
+      nearby.forEach(m => {
+        const tr = document.createElement("tr");
+        const lotPolygons = [];
+
+        function selectLot(panToLot) {
+          if (activeRow) activeRow.classList.remove("active");
+          activePolygons.forEach(p => p.setOptions({ strokeWeight: 2, fillOpacity: 0.2 }));
+          tr.classList.add("active");
+          activeRow = tr;
+          lotPolygons.forEach(p => p.setOptions({ strokeWeight: 4, fillOpacity: 0.45 }));
+          activePolygons = lotPolygons;
+          if (panToLot) {
+            map.panTo({ lat: m.lat, lng: m.lng });
+            map.setZoom(17);
+          }
+        }
+
+        const titleCell = document.createElement("td");
+        if (m.code) {
+          const codeSpan = document.createElement("span");
+          codeSpan.className = "badge badge-code";
+          codeSpan.textContent = m.code;
+          titleCell.appendChild(codeSpan);
+        }
+        const link = document.createElement("a");
+        link.textContent = m.title;
+        link.href = `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        titleCell.appendChild(link);
+        if (m.occupancy && m.occupancy.free != null && m.occupancy.total != null) {
+          const occWrap = document.createElement("span");
+          occWrap.innerHTML = formatOccupancyBadge(m.occupancy);
+          titleCell.appendChild(occWrap);
+        }
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent = m.shortPrice;
+        if (m.freeMinutes > 0) {
+          const freeSpan = document.createElement("span");
+          freeSpan.className = "badge badge-free";
+          freeSpan.textContent = `${m.freeMinutes} min free`;
+          priceCell.appendChild(freeSpan);
+        }
+
+        const distanceCell = document.createElement("td");
+        distanceCell.textContent = Math.round(m.distance);
+
+        const sourceCell = document.createElement("td");
+        sourceCell.textContent = m.source;
+
+        tr.appendChild(titleCell);
+        tr.appendChild(priceCell);
+        tr.appendChild(distanceCell);
+        tr.appendChild(sourceCell);
+
+        tr.addEventListener("click", () => {
+          selectLot(true);
+          infoWindow.setContent(buildInfoHtml(m));
+          infoWindow.setPosition({ lat: m.lat, lng: m.lng });
+          infoWindow.open(map);
+        });
+
+        tbody.appendChild(tr);
+
+        // Marker with white/black P and 25% bigger
+        const color = m.source === "EuroPark" ? "black"
+          : m.source === "Snabb" ? "#d4a500"
+            : m.source === "Ülemiste City" ? "#2e7d32"
+              : "blue";
+        const labelColor = m.source === "Snabb" ? "black" : "white";
+
+        const svgMarker = {
+          path: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z",
+          fillColor: color,
+          fillOpacity: 1,
+          strokeWeight: 0,
+          scale: 1.5 * 1.25,  // 25% bigger
+          anchor: new google.maps.Point(12, 24),
+          labelOrigin: new google.maps.Point(12, 10)
+        };
+
+        const marker = new google.maps.Marker({
+          position: { lat: m.lat, lng: m.lng },
+          map,
+          icon: svgMarker,
+          label: { text: "P", color: labelColor, fontSize: "12px", fontWeight: "bold" }
+        });
+
+        marker.addListener("click", () => {
+          selectLot(false);
+          tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          infoWindow.setContent(buildInfoHtml(m));
+          infoWindow.open(map, marker);
+        });
+
+        markerObjects.push(marker);
+
+        // Draw polygons
+        if (m.polygons && Array.isArray(m.polygons)) {
+          m.polygons.forEach(poly => {
+            const path = poly.path.map(p => ({ lat: p.latitude || p.lat, lng: p.longitude || p.lng }));
+            const polygon = new google.maps.Polygon({
+              paths: path,
+              strokeColor: color,
+              strokeOpacity: 0.8,
+              strokeWeight: 2,
+              fillColor: color,
+              fillOpacity: 0.2,
+              map: map
+            });
+            lotPolygons.push(polygon);
+            markerObjects.push(polygon);
+          });
+        }
+      });
+    }
+
+    // Initialize map
+    async function initMap() {
+      await preloadData();
+
+      const params = new URLSearchParams(window.location.search);
+      const qLat = parseFloat(params.get("lat"));
+      const qLng = parseFloat(params.get("lng"));
+      const qZoom = parseInt(params.get("z"), 10);
+      const hasQueryPos = Number.isFinite(qLat) && Number.isFinite(qLng);
+
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: hasQueryPos ? { lat: qLat, lng: qLng } : { lat: 59.437, lng: 24.753 },
+        zoom: Number.isFinite(qZoom) ? qZoom : 13
+      });
+
+      document.getElementById("full-map-link").addEventListener("click", (e) => {
+        const c = map.getCenter();
+        e.currentTarget.href = `full.html?lat=${c.lat().toFixed(6)}&lng=${c.lng().toFixed(6)}&z=${map.getZoom()}`;
+      });
+
+      infoWindow = new google.maps.InfoWindow();
+
+      const input = document.getElementById("search-box");
+      const searchBox = new google.maps.places.SearchBox(input);
+      map.controls[google.maps.ControlPosition.TOP_CENTER].push(input);
+
+      searchBox.addListener("places_changed", () => {
+        const places = searchBox.getPlaces();
+        if (!places || !places.length) return;
+        const p = places[0];
+        if (!p.geometry) return;
+        userLocation = p.geometry.location;
+        map.panTo(userLocation);
+        map.setZoom(16);
+        updateNearby();
+      });
+
+      function updateUserMarker(loc) {
+        if (userMarker) userMarker.setMap(null);
+        userMarker = new google.maps.Marker({
+          position: loc,
+          map,
+          title: "You are here",
+          icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "red", fillOpacity: 1, strokeColor: "white", strokeWeight: 2 }
+        });
+      }
+
+      function locateMe() {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(pos => {
+          userLocation = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
+          map.panTo(userLocation);
+          map.setZoom(16);
+          updateUserMarker(userLocation);
+          updateNearby();
+        }, () => {
+          if (!userLocation) {
+            userLocation = map.getCenter();
+            updateNearby();
+          }
+        });
+      }
+
+      if (hasQueryPos) {
+        userLocation = new google.maps.LatLng(qLat, qLng);
+        updateNearby();
+      } else if (navigator.geolocation) {
+        locateMe();
+      } else {
         userLocation = map.getCenter();
         updateNearby();
       }
-    });
-  }
 
-  if (hasQueryPos) {
-    userLocation = new google.maps.LatLng(qLat, qLng);
-    updateNearby();
-  } else if (navigator.geolocation) {
-    locateMe();
-  } else {
-    userLocation = map.getCenter();
-    updateNearby();
-  }
+      document.getElementById("filter-box").addEventListener("input", updateNearby);
+      document.getElementById("radius-select").addEventListener("change", updateNearby);
+      document.getElementById("provider-select").addEventListener("change", updateNearby);
+      document.getElementById("free-only").addEventListener("change", updateNearby);
+      document.getElementById("search-area-btn").addEventListener("click", () => {
+        userLocation = map.getCenter();
+        updateNearby();
+      });
+      document.getElementById("locate-btn").addEventListener("click", locateMe);
 
-  document.getElementById("filter-box").addEventListener("input", updateNearby);
-  document.getElementById("radius-select").addEventListener("change", updateNearby);
-  document.getElementById("provider-select").addEventListener("change", updateNearby);
-  document.getElementById("free-only").addEventListener("change", updateNearby);
-  document.getElementById("search-area-btn").addEventListener("click", ()=>{
-    userLocation = map.getCenter();
-    updateNearby();
-  });
-  document.getElementById("locate-btn").addEventListener("click", locateMe);
+      map.addListener("click", () => {
+        if (infoWindow) infoWindow.close();
+      });
+    }
+  </script>
 
-  document.getElementById("show-map-btn").addEventListener("click", ()=>{
-    document.body.classList.remove("view-list");
-    document.body.classList.add("view-map");
-    document.getElementById("show-map-btn").classList.add("active");
-    document.getElementById("show-list-btn").classList.remove("active");
-    google.maps.event.trigger(map, "resize");
-  });
-  document.getElementById("show-list-btn").addEventListener("click", ()=>{
-    document.body.classList.remove("view-map");
-    document.body.classList.add("view-list");
-    document.getElementById("show-list-btn").classList.add("active");
-    document.getElementById("show-map-btn").classList.remove("active");
-  });
-
-  map.addListener("click", ()=>{
-    if (infoWindow) infoWindow.close();
-  });
-}
-</script>
-
-<script async
-  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA84lYljBvy35HMNdP7_bV3eCBtUQ7ivn4&v=weekly&libraries=places&callback=initMap">
-</script>
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA84lYljBvy35HMNdP7_bV3eCBtUQ7ivn4&v=weekly&libraries=places&callback=initMap">
+    </script>
 </body>
+
 </html>

@@ -85,6 +85,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
   <label><input type="checkbox" id="snabbToggle" checked> Snabb</label><br>
   <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label><br>
   <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label><br>
+  <label><input type="checkbox" id="tallinnToggle" checked> Tallinn</label><br>
   <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
   <div class="version">Version: v0.3.5</div>
 </div>
@@ -101,7 +102,8 @@ const layers = {
   europark: { markers: [], polygons: [], visible: true },
   snabb: { markers: [], polygons: [], visible: true },
   yhisteenused: { markers: [], polygons: [], visible: true },
-  ulemistecity: { markers: [], polygons: [], visible: true }
+  ulemistecity: { markers: [], polygons: [], visible: true },
+  tallinn: { markers: [], polygons: [], visible: true }
 };
 
 let parkingData = [];
@@ -166,7 +168,7 @@ async function preloadData(){
   setStatus("");
 }
 
-const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32" };
+const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32", tallinn:"#7B1FA2" };
 
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
@@ -304,6 +306,7 @@ async function initMap(){
   document.getElementById("snabbToggle").addEventListener("change",e=>setLayerVisible("snabb",e.target.checked));
   document.getElementById("yhisteenusedToggle").addEventListener("change",e=>setLayerVisible("yhisteenused",e.target.checked));
   document.getElementById("ulemistecityToggle").addEventListener("change",e=>setLayerVisible("ulemistecity",e.target.checked));
+  document.getElementById("tallinnToggle").addEventListener("change",e=>setLayerVisible("tallinn",e.target.checked));
 
   // Address search box
   const input = document.getElementById("search-box");
