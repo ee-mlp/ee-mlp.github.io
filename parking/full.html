@@ -298,7 +298,8 @@ function createParkingMarkers(){
         zone.prices.forEach(p=>{
           const label = p.duration ? `${escapeHtml(p.duration)}: ` : "";
           const val = p.raw || (p.amount != null ? `${p.amount} ${zone.currency || "EUR"}` : "");
-          html+=`${label}${escapeHtml(val)}<br>`;
+          const note = Array.isArray(p.restrictions) && p.restrictions.length ? ` (${escapeHtml(p.restrictions[0])})` : "";
+          html+=`${label}${escapeHtml(val)}${note}<br>`;
         });
       }
       if(zone.monthly_passes && zone.monthly_passes.length){

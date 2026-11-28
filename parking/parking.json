@@ -16756,16 +16756,6 @@
       {
         "duration": "1 h",
         "period_minutes": 60,
-        "amount": 2.0,
-        "hourly_equivalent": 2.0,
-        "raw": "2.00 EUR / 1 Tund",
-        "restrictions": [
-          "Terve päev"
-        ]
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
         "amount": 15.0,
         "hourly_equivalent": 15.0,
         "raw": "15.00 EUR / 1 Tund",
@@ -26884,7 +26874,7 @@
     "parking_type": "Tänavaparkimine",
     "capacity": null,
     "occupancy": null,
-    "free_minutes": 30,
+    "free_minutes": 60,
     "currency": "EUR",
     "prices": [
       {
@@ -26893,7 +26883,9 @@
         "amount": 1.0,
         "hourly_equivalent": 1.0,
         "raw": "1 EUR / 1 tund",
-        "restrictions": []
+        "restrictions": [
+          "01.09 - 30.04"
+        ]
       },
       {
         "duration": "1 h",
@@ -26901,7 +26893,9 @@
         "amount": 5.0,
         "hourly_equivalent": 5.0,
         "raw": "5 EUR / 1 tund",
-        "restrictions": []
+        "restrictions": [
+          "01.05 - 31.08"
+        ]
       },
       {
         "duration": "24 h",
@@ -26909,7 +26903,9 @@
         "amount": 5.0,
         "hourly_equivalent": null,
         "raw": "5 EUR / 24 tundi",
-        "restrictions": []
+        "restrictions": [
+          "01.09 - 30.04"
+        ]
       },
       {
         "duration": "24 h",
@@ -26917,7 +26913,9 @@
         "amount": 25.0,
         "hourly_equivalent": null,
         "raw": "25 EUR / 24 tundi",
-        "restrictions": []
+        "restrictions": [
+          "01.05 - 31.08"
+        ]
       }
     ],
     "monthly_passes": [],
@@ -69832,6 +69830,16 @@
     "currency": "EUR",
     "prices": [
       {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta",
+        "restrictions": [
+          "16.09 - 14.05 (tasuline 15.05 - 15.09)"
+        ]
+      },
+      {
         "duration": "1 h",
         "period_minutes": 60,
         "amount": 0.6,
@@ -69888,7 +69896,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.6,
+    "hourly_rate": 0.0,
     "daily_rate": null,
     "monthly_rate": null
   },
@@ -129997,14 +130005,6 @@
         "restrictions": []
       },
       {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 3.0,
-        "hourly_equivalent": 3.0,
-        "raw": "3 EUR / 1 tund",
-        "restrictions": []
-      },
-      {
         "duration": "24 h",
         "period_minutes": 1440,
         "amount": 5.0,
@@ -130154,14 +130154,6 @@
         "amount": 1.0,
         "hourly_equivalent": 1.0,
         "raw": "1 EUR / Iga alustatud 60 minutit",
-        "restrictions": []
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 1.0,
-        "hourly_equivalent": 1.0,
-        "raw": "1 EUR / 1 tund",
         "restrictions": []
       },
       {
@@ -131220,14 +131212,6 @@
         "restrictions": []
       },
       {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 6.0,
-        "hourly_equivalent": 6.0,
-        "raw": "6 EUR / 1 tund",
-        "restrictions": []
-      },
-      {
         "duration": "24 h",
         "period_minutes": 1440,
         "amount": 30.0,
@@ -131956,14 +131940,6 @@
         "amount": 0.5,
         "hourly_equivalent": 0.5,
         "raw": "0.5 EUR / Iga alustatud 60 min",
-        "restrictions": []
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 0.5,
-        "hourly_equivalent": 0.5,
-        "raw": "0.5 EUR / 1 tund",
         "restrictions": []
       }
     ],
@@ -135429,14 +135405,6 @@
         "restrictions": []
       },
       {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 1.0,
-        "hourly_equivalent": 1.0,
-        "raw": "1 EUR / 1 tund",
-        "restrictions": []
-      },
-      {
         "duration": "24 h",
         "period_minutes": 1440,
         "amount": 5.0,
@@ -135573,14 +135541,6 @@
         "amount": 3.0,
         "hourly_equivalent": 3.0,
         "raw": "3 EUR / Iga alustatud 60 min",
-        "restrictions": []
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 3.0,
-        "hourly_equivalent": 3.0,
-        "raw": "3 EUR / 1 tund",
         "restrictions": []
       },
       {
@@ -137780,14 +137740,6 @@
         "amount": 2.5,
         "hourly_equivalent": 2.5,
         "raw": "2.5 EUR / Iga alustatud 60 min",
-        "restrictions": []
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 2.5,
-        "hourly_equivalent": 2.5,
-        "raw": "2.5 EUR / 1 tund",
         "restrictions": []
       }
     ],

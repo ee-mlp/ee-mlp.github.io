@@ -220,7 +220,12 @@
     (Array.isArray(data) ? data : []).forEach(z => {
       if (typeof z.lat !== "number" || typeof z.lng !== "number") return;
       const priceItems = (z.prices || [])
-        .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
+        .map(p => {
+          const base = p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || "");
+          if (!base) return "";
+          const note = Array.isArray(p.restrictions) && p.restrictions.length ? ` (${p.restrictions[0]})` : "";
+          return `${base}${note}`;
+        })
         .filter(Boolean);
 
       const fmtNum = v => Number(v.toFixed(2)).toString();
