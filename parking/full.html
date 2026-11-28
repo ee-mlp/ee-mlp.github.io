@@ -86,6 +86,8 @@ html, body { height: 100%; margin: 0; padding: 0; }
   <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label><br>
   <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label><br>
   <label><input type="checkbox" id="tallinnToggle" checked> Tallinn</label><br>
+  <label><input type="checkbox" id="tartuToggle" checked> Tartu</label><br>
+  <label><input type="checkbox" id="parnuToggle" checked> Pärnu</label><br>
   <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
   <div class="version">Version: v0.3.5</div>
 </div>
@@ -103,7 +105,9 @@ const layers = {
   snabb: { markers: [], polygons: [], visible: true },
   yhisteenused: { markers: [], polygons: [], visible: true },
   ulemistecity: { markers: [], polygons: [], visible: true },
-  tallinn: { markers: [], polygons: [], visible: true }
+  tallinn: { markers: [], polygons: [], visible: true },
+  tartu: { markers: [], polygons: [], visible: true },
+  parnu: { markers: [], polygons: [], visible: true }
 };
 
 let parkingData = [];
@@ -168,7 +172,7 @@ async function preloadData(){
   setStatus("");
 }
 
-const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32", tallinn:"#7B1FA2" };
+const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32", tallinn:"#7B1FA2", tartu:"#00838F", parnu:"#E65100" };
 
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
@@ -307,6 +311,8 @@ async function initMap(){
   document.getElementById("yhisteenusedToggle").addEventListener("change",e=>setLayerVisible("yhisteenused",e.target.checked));
   document.getElementById("ulemistecityToggle").addEventListener("change",e=>setLayerVisible("ulemistecity",e.target.checked));
   document.getElementById("tallinnToggle").addEventListener("change",e=>setLayerVisible("tallinn",e.target.checked));
+  document.getElementById("tartuToggle").addEventListener("change",e=>setLayerVisible("tartu",e.target.checked));
+  document.getElementById("parnuToggle").addEventListener("change",e=>setLayerVisible("parnu",e.target.checked));
 
   // Address search box
   const input = document.getElementById("search-box");

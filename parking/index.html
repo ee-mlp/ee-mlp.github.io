@@ -39,6 +39,8 @@
       <option value="Ühisteenused">Ühisteenused</option>
       <option value="Ülemiste City">Ülemiste City</option>
       <option value="Tallinn">Tallinn</option>
+      <option value="Tartu">Tartu</option>
+      <option value="Pärnu">Pärnu</option>
     </select>
     <label><input type="checkbox" id="free-only"> Free time</label>
     <button id="search-area-btn" type="button">Search map center</button>
@@ -69,7 +71,9 @@ const SOURCE_LABELS = {
   snabb: "Snabb",
   yhisteenused: "Ühisteenused",
   ulemistecity: "Ülemiste City",
-  tallinn: "Tallinn"
+  tallinn: "Tallinn",
+  tartu: "Tartu",
+  parnu: "Pärnu"
 };
 
     th,
@@ -242,6 +246,8 @@ const SOURCE_LABELS = {
                 : m.source === "Snabb" ? "#d4a500"
                 : m.source === "Ülemiste City" ? "#2e7d32"
                 : m.source === "Tallinn" ? "#7b1fa2"
+                : m.source === "Tartu" ? "#00838f"
+                : m.source === "Pärnu" ? "#e65100"
                 : "blue";
     const labelColor = m.source === "Snabb" ? "black" : "white";
 
