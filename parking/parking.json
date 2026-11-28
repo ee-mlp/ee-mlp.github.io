@@ -72301,6 +72301,326 @@
     "monthly_rate": null
   },
   {
+    "id": "tallinn_pr:12",
+    "source": "tallinn_pr",
+    "source_id": "12",
+    "code": null,
+    "name": "P&R parkla Pirita",
+    "address": "Jõesuu tee 5, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.467367,
+    "lng": 24.83179,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 72,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:484",
+    "source": "tallinn_pr",
+    "source_id": "484",
+    "code": null,
+    "name": "P&R parkla Oru",
+    "address": "Narva maantee 102, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.442885,
+    "lng": 24.804058,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 25,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:486",
+    "source": "tallinn_pr",
+    "source_id": "486",
+    "code": null,
+    "name": "P&R parkla Kalev",
+    "address": "Pärnu mnt 150, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.409059,
+    "lng": 24.735181,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 45,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:487",
+    "source": "tallinn_pr",
+    "source_id": "487",
+    "code": null,
+    "name": "P&R parkla Väike-Õismäe",
+    "address": "Paldiski mnt 221, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.412869,
+    "lng": 24.635573,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 35,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:488",
+    "source": "tallinn_pr",
+    "source_id": "488",
+    "code": null,
+    "name": "P&R parkla Gonsiori",
+    "address": "Gonsiori T7, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.431722,
+    "lng": 24.782817,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 162,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:9500",
+    "source": "tallinn_pr",
+    "source_id": "9500",
+    "code": null,
+    "name": "P&R parkla Tondi",
+    "address": "Pärnu mnt 142, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.410403,
+    "lng": 24.734317,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 19,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:9502",
+    "source": "tallinn_pr",
+    "source_id": "9502",
+    "code": null,
+    "name": "P&R parkla Viimsi",
+    "address": "Hundi tee 31, Haabneeme alevik, Viimsi vald",
+    "city": "Viimsi",
+    "lat": 59.51937,
+    "lng": 24.840601,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 50,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "tallinn_pr:9503",
+    "source": "tallinn_pr",
+    "source_id": "9503",
+    "code": null,
+    "name": "P&R parkla Laagri",
+    "address": "Pärnu mnt 550, Tallinn",
+    "city": "Tallinn",
+    "lat": 59.355471,
+    "lng": 24.628423,
+    "url": "https://www.tallinn.ee/Pargi-ja-Reisi",
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Pargi ja Reisi",
+    "capacity": 21,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "Free",
+        "period_minutes": 0,
+        "amount": 0.0,
+        "hourly_equivalent": null,
+        "raw": "Tasuta (Pargi ja Reisi)",
+        "restrictions": [
+          "Tasuta ainult samal päeval valideeritud Ühiskaardiga (vähemalt 3 € kontol, väljumine enne 03:59)"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [
+      "Pargi ja Reisi"
+    ],
+    "polygons": [],
+    "hourly_rate": 0.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
     "id": "tartu:418",
     "source": "tartu",
     "source_id": "418",
@@ -113060,7 +113380,7 @@
       "total": 213,
       "occupied": 16,
       "free": 197,
-      "updated_at": "2026-11-28 13:25:13"
+      "updated_at": "2026-11-28 14:12:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113116,9 +113436,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 122,
-      "free": 183,
-      "updated_at": "2026-11-28 13:25:13"
+      "occupied": 119,
+      "free": 186,
+      "updated_at": "2026-11-28 14:12:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113176,7 +113496,7 @@
       "total": 277,
       "occupied": 30,
       "free": 247,
-      "updated_at": "2026-11-28 13:25:12"
+      "updated_at": "2026-11-28 14:12:41"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113234,7 +113554,7 @@
       "total": 470,
       "occupied": 75,
       "free": 395,
-      "updated_at": "2026-11-28 13:25:12"
+      "updated_at": "2026-11-28 14:12:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113292,7 +113612,7 @@
       "total": 893,
       "occupied": 90,
       "free": 803,
-      "updated_at": "2026-11-28 13:25:12"
+      "updated_at": "2026-11-28 14:12:41"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113348,9 +113668,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 6,
-      "free": 523,
-      "updated_at": "2026-11-28 13:25:12"
+      "occupied": 10,
+      "free": 519,
+      "updated_at": "2026-11-28 14:12:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113409,9 +113729,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 23,
-      "free": 497,
-      "updated_at": "2026-11-28 13:25:12"
+      "occupied": 22,
+      "free": 498,
+      "updated_at": "2026-11-28 14:12:42"
     },
     "free_minutes": null,
     "currency": "EUR",
