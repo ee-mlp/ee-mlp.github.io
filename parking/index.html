@@ -102,6 +102,10 @@
           <option value="Tartu">Tartu</option>
           <option value="Pärnu">Pärnu</option>
         </select>
+        <select id="sort-select" title="Sort order" aria-label="Sort by">
+          <option value="distance" selected>Sort: Distance</option>
+          <option value="price">Sort: Cheapest (1h)</option>
+        </select>
         <label><input type="checkbox" id="free-only" aria-label="Free time only"> Free time</label>
         <button id="search-area-btn" type="button">Search center</button>
       </div>
@@ -217,12 +221,24 @@
         .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
         .filter(Boolean);
 
+      const fmtNum = v => Number(v.toFixed(2)).toString();
+      let summaryPrice = "";
+      if (z.hourly_rate === 0) {
+        summaryPrice = "Free";
+      } else {
+        const parts = [];
+        if (typeof z.hourly_rate === "number") parts.push(`€${fmtNum(z.hourly_rate)}/h`);
+        if (typeof z.daily_rate === "number") parts.push(`€${fmtNum(z.daily_rate)}/24h`);
+        summaryPrice = parts.join(" · ") || priceItems[0] || "";
+      }
+
       markersData.push({
         rawSource: z.source,
         code: z.code || "",
         title: z.name || z.address || z.code || z.id,
         address: z.address || "",
-        shortPrice: priceItems[0] || "",
+        hourlyRate: typeof z.hourly_rate === "number" ? z.hourly_rate : null,
+        shortPrice: summaryPrice,
         pricesHtml: priceItems.map(p => escapeHtml(p)).join("<br>"),
         freeMinutes: z.free_minutes || 0,
         occupancy: z.occupancy || null,
@@ -259,6 +275,7 @@
 
     const maxDist = parseInt(document.getElementById("radius-select").value, 10) || 1000;
     const provider = document.getElementById("provider-select").value;
+    const sortBy = document.getElementById("sort-select").value;
     const freeOnly = document.getElementById("free-only").checked;
     const query = document.getElementById("filter-box").value.trim().toLowerCase();
 
@@ -270,7 +287,14 @@
       .filter(m => provider === "all" || m.source === provider)
       .filter(m => !freeOnly || m.freeMinutes > 0)
       .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
-      .sort((a, b) => a.distance - b.distance);
+      .sort((a, b) => {
+        if (sortBy === "price") {
+          const ap = a.hourlyRate == null ? Infinity : a.hourlyRate;
+          const bp = b.hourlyRate == null ? Infinity : b.hourlyRate;
+          if (ap !== bp) return ap - bp;
+        }
+        return a.distance - b.distance;
+      });
 
     const hasFilters = Boolean(query || provider !== "all" || freeOnly);
     const radiusLabel = maxDist >= 1000 ? `${maxDist / 1000} km` : `${maxDist} m`;
@@ -436,6 +460,7 @@
         localStorage.setItem("parkimine_index_prefs", JSON.stringify({
           radius: document.getElementById("radius-select").value,
           provider: document.getElementById("provider-select").value,
+          sort: document.getElementById("sort-select").value,
           freeOnly: document.getElementById("free-only").checked
         }));
       } catch {}
@@ -446,6 +471,7 @@
       if (saved) {
         if (saved.radius) document.getElementById("radius-select").value = saved.radius;
         if (saved.provider) document.getElementById("provider-select").value = saved.provider;
+        if (saved.sort) document.getElementById("sort-select").value = saved.sort;
         if (typeof saved.freeOnly === "boolean") document.getElementById("free-only").checked = saved.freeOnly;
       }
     } catch {}
@@ -556,6 +582,7 @@
     document.getElementById("filter-box").addEventListener("input", updateNearby);
     document.getElementById("radius-select").addEventListener("change", () => { savePrefs(); updateNearby(); });
     document.getElementById("provider-select").addEventListener("change", () => { savePrefs(); updateNearby(); });
+    document.getElementById("sort-select").addEventListener("change", () => { savePrefs(); updateNearby(); });
     document.getElementById("free-only").addEventListener("change", () => { savePrefs(); updateNearby(); });
     document.getElementById("clear-filters-btn").addEventListener("click", () => {
       document.getElementById("filter-box").value = "";

@@ -282,6 +282,15 @@ function createParkingMarkers(){
         html+=`<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>`;
       }
       if(zone.opened) html+=`<b>Avatud:</b> ${escapeHtml(zone.opened)}<br>`;
+      const fmtNum = v => Number(v.toFixed(2)).toString();
+      if(zone.hourly_rate === 0){
+        html+=`<b>Rate:</b> Free<br>`;
+      } else if(typeof zone.hourly_rate === "number" || typeof zone.daily_rate === "number"){
+        const parts = [];
+        if(typeof zone.hourly_rate === "number") parts.push(`€${fmtNum(zone.hourly_rate)}/h`);
+        if(typeof zone.daily_rate === "number") parts.push(`€${fmtNum(zone.daily_rate)}/24h`);
+        html+=`<b>Rate:</b> ${parts.join(" · ")}<br>`;
+      }
       if(zone.prices && zone.prices.length){
         html+="<b>Prices:</b><br>";
         zone.prices.forEach(p=>{
