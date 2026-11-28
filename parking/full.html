@@ -58,6 +58,15 @@ html, body { height: 100%; margin: 0; padding: 0; }
   #search-box { font-size:14px; padding:6px 10px; }
   #geolocate-btn { width:40px; height:40px; font-size:20px; }
 }
+.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
+.badge-free { background: #e3f2fd; color: #0d47a1; margin-left: 4px; }
+.badge-occ-ok { background: #e8f5e9; color: #1b5e20; }
+.badge-occ-low { background: #fff8e1; color: #e65100; }
+.badge-occ-full { background: #fdecea; color: #b71c1c; }
+.iw-wrap { font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-width: 260px; }
+.iw-nav { margin-top: 6px; display: flex; gap: 10px; }
+.iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -149,16 +158,27 @@ function setLayerVisible(layer,visible){
   if(globalClusterer) globalClusterer.repaint();
 }
 
+function formatOccupancyBadge(occ) {
+  if (!occ || occ.free == null || occ.total == null) return "";
+  const ratio = occ.total > 0 ? occ.free / occ.total : 0;
+  const cls = occ.free === 0 ? "badge-occ-full" : (ratio < 0.15 ? "badge-occ-low" : "badge-occ-ok");
+  return `<span class="badge ${cls}">${occ.free} / ${occ.total} free</span>`;
+}
+
 function createParkingMarkers(){
   parkingData.forEach(zone=>{
     if(typeof zone.lat !== "number" || typeof zone.lng !== "number" || !layers[zone.source]) return;
     const marker=createParkingMarker(zone.lat,zone.lng,zone.source);
     addMarkerToLayer(zone.source,marker);
     marker.addListener("click",()=>{
-      let html=`<b>${escapeHtml(zone.name || zone.code || zone.id)}</b><br>`;
+      const codeBadge = zone.code ? `<span class="badge badge-code">${escapeHtml(zone.code)}</span>` : "";
+      let html=`<div class="iw-wrap">${codeBadge}<b>${escapeHtml(zone.name || zone.code || zone.id)}</b><br>`;
       if(zone.address) html+=`${escapeHtml(zone.address)}<br>`;
-      if(zone.occupancy && zone.occupancy.free != null && zone.occupancy.total != null){
-        html+=`<b>Vabu kohti:</b> ${zone.occupancy.free} / ${zone.occupancy.total}<br>`;
+      const occBadge = formatOccupancyBadge(zone.occupancy);
+      const freeBadge = zone.free_minutes > 0 ? `<span class="badge badge-free">${zone.free_minutes} min free</span>` : "";
+      if(occBadge || freeBadge){
+        const occTime = zone.occupancy && zone.occupancy.updated_at ? ` <small>(${escapeHtml(zone.occupancy.updated_at)})</small>` : "";
+        html+=`<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>`;
       }
       if(zone.opened) html+=`<b>Avatud:</b> ${escapeHtml(zone.opened)}<br>`;
       if(zone.prices && zone.prices.length){
@@ -174,6 +194,7 @@ function createParkingMarkers(){
           html+=`<b>${escapeHtml(p.name)}:</b> ${escapeHtml(p.price)} ${escapeHtml(zone.currency || "EUR")}<br>`;
         });
       }
+      html+=`<div class="iw-nav"><a href="https://www.google.com/maps/dir/?api=1&destination=${zone.lat},${zone.lng}" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=${zone.lat},${zone.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>`;
       infoWindow.setContent(html);
       infoWindow.open(map,marker);
     });

@@ -15,6 +15,15 @@ th, td { padding: 6px; border-bottom: 1px solid #ccc; text-align: left; }
 th { background: #f0f0f0; }
 tr:hover { background-color: #eef; cursor: pointer; }
 a { text-decoration: none; color: inherit; }
+.badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+.badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
+.badge-free { background: #e3f2fd; color: #0d47a1; margin-left: 4px; }
+.badge-occ-ok { background: #e8f5e9; color: #1b5e20; margin-left: 4px; }
+.badge-occ-low { background: #fff8e1; color: #e65100; margin-left: 4px; }
+.badge-occ-full { background: #fdecea; color: #b71c1c; margin-left: 4px; }
+.iw-wrap { font-size: 13px; line-height: 1.45; max-width: 260px; }
+.iw-nav { margin-top: 6px; display: flex; gap: 10px; }
+.iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -61,6 +70,23 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatOccupancyBadge(occ) {
+  if (!occ || occ.free == null || occ.total == null) return "";
+  const ratio = occ.total > 0 ? occ.free / occ.total : 0;
+  const cls = occ.free === 0 ? "badge-occ-full" : (ratio < 0.15 ? "badge-occ-low" : "badge-occ-ok");
+  return `<span class="badge ${cls}">${occ.free}/${occ.total} free</span>`;
+}
+
+function buildInfoHtml(m) {
+  const codeBadge = m.code ? `<span class="badge badge-code">${escapeHtml(m.code)}</span>` : "";
+  const occBadge = formatOccupancyBadge(m.occupancy);
+  const occTime = m.occupancy && m.occupancy.updated_at ? ` <small>(${escapeHtml(m.occupancy.updated_at)})</small>` : "";
+  const freeBadge = m.freeMinutes > 0 ? `<span class="badge badge-free">${m.freeMinutes} min free</span>` : "";
+  const pricesHtml = m.pricesHtml ? `<div style="margin-top:4px">${m.pricesHtml}</div>` : "";
+  const navHtml = `<div class="iw-nav"><a href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=${m.lat},${m.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div>`;
+  return `<div class="iw-wrap">${codeBadge}<b>${escapeHtml(m.title)}</b>${m.address ? `<br>${escapeHtml(m.address)}` : ""}${(occBadge || freeBadge) ? `<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>` : ""}${pricesHtml}<div style="margin-top:4px;color:#555"><i>${escapeHtml(m.source)}</i></div>${navHtml}</div>`;
+}
+
 // Preload data
 async function preloadData() {
   const data = await fetch("https://mlp.ee/parking/parking.json").then(r=>r.json()).catch(()=>[]);
@@ -69,17 +95,18 @@ async function preloadData() {
 
   (Array.isArray(data) ? data : []).forEach(z=>{
     if(typeof z.lat !== "number" || typeof z.lng !== "number") return;
-    const priceText = (z.prices || [])
+    const priceItems = (z.prices || [])
       .map(p => p.raw || (p.duration && p.amount != null ? `${p.duration}: ${p.amount} ${z.currency || "EUR"}` : p.duration || ""))
-      .filter(Boolean)
-      .join(", ");
+      .filter(Boolean);
 
     markersData.push({
+      code: z.code || "",
       title: z.name || z.address || z.code || z.id,
-      price: priceText,
-      occupancy: z.occupancy && z.occupancy.free != null && z.occupancy.total != null
-        ? `${z.occupancy.free}/${z.occupancy.total} free`
-        : "",
+      address: z.address || "",
+      shortPrice: priceItems[0] || "",
+      pricesHtml: priceItems.map(p => escapeHtml(p)).join("<br>"),
+      freeMinutes: z.free_minutes || 0,
+      occupancy: z.occupancy || null,
       lat: z.lat,
       lng: z.lng,
       source: SOURCE_LABELS[z.source] || z.source,
@@ -121,14 +148,32 @@ function updateNearby() {
     const tr = document.createElement("tr");
 
     const titleCell = document.createElement("td");
+    if (m.code) {
+      const codeSpan = document.createElement("span");
+      codeSpan.className = "badge badge-code";
+      codeSpan.textContent = m.code;
+      titleCell.appendChild(codeSpan);
+    }
     const link = document.createElement("a");
     link.textContent = m.title;
     link.href = `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}`;
     link.target = "_blank";
+    link.rel = "noopener";
     titleCell.appendChild(link);
+    if (m.occupancy && m.occupancy.free != null && m.occupancy.total != null) {
+      const occWrap = document.createElement("span");
+      occWrap.innerHTML = formatOccupancyBadge(m.occupancy);
+      titleCell.appendChild(occWrap);
+    }
 
     const priceCell = document.createElement("td");
-    priceCell.textContent = m.price;
+    priceCell.textContent = m.shortPrice;
+    if (m.freeMinutes > 0) {
+      const freeSpan = document.createElement("span");
+      freeSpan.className = "badge badge-free";
+      freeSpan.textContent = `${m.freeMinutes} min free`;
+      priceCell.appendChild(freeSpan);
+    }
 
     const distanceCell = document.createElement("td");
     distanceCell.textContent = Math.round(m.distance);
@@ -144,8 +189,7 @@ function updateNearby() {
     tr.addEventListener("click", ()=>{
       map.panTo({lat: m.lat, lng: m.lng});
       map.setZoom(17);
-      const occ = m.occupancy ? `<br><b>Spaces:</b> ${escapeHtml(m.occupancy)}` : "";
-      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}${occ}<br><i>${escapeHtml(m.source)}</i>`);
+      infoWindow.setContent(buildInfoHtml(m));
       infoWindow.setPosition({lat: m.lat, lng: m.lng});
       infoWindow.open(map);
     });
@@ -177,8 +221,7 @@ function updateNearby() {
     });
 
     marker.addListener("click", ()=>{
-      const occ = m.occupancy ? `<br><b>Spaces:</b> ${escapeHtml(m.occupancy)}` : "";
-      infoWindow.setContent(`<b>${escapeHtml(m.title)}</b><br>${escapeHtml(m.price)}${occ}<br><i>${escapeHtml(m.source)}</i>`);
+      infoWindow.setContent(buildInfoHtml(m));
       infoWindow.open(map, marker);
     });
 
