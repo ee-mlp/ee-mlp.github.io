@@ -14,7 +14,13 @@ table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px; border-bottom: 1px solid #ccc; text-align: left; }
 th { background: #f0f0f0; }
 tr:hover { background-color: #eef; cursor: pointer; }
+tr.active { background-color: #d2e3fc; }
 a { text-decoration: none; color: inherit; }
+#controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+#controls-bar input[type="text"], #controls-bar select, #controls-bar button { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+#controls-bar button { background: #fff; cursor: pointer; }
+#controls-bar button:hover { background: #f5f5f5; }
+#filter-box { flex: 1 1 160px; max-width: 240px; }
 .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
 .badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
 .badge-free { background: #e3f2fd; color: #0d47a1; margin-left: 4px; }
@@ -35,6 +41,24 @@ a { text-decoration: none; color: inherit; }
 <div id="map"></div>
 
 <div id="table-container">
+  <div id="controls-bar">
+    <input id="filter-box" type="text" placeholder="Filter name, code, address...">
+    <select id="radius-select" title="Search radius">
+      <option value="500">500 m</option>
+      <option value="1000" selected>1 km</option>
+      <option value="2000">2 km</option>
+    </select>
+    <select id="provider-select" title="Provider">
+      <option value="all">All providers</option>
+      <option value="EuroPark">EuroPark</option>
+      <option value="Snabb">Snabb</option>
+      <option value="Ühisteenused">Ühisteenused</option>
+      <option value="Ülemiste City">Ülemiste City</option>
+    </select>
+    <label><input type="checkbox" id="free-only"> Free time</label>
+    <button id="search-area-btn" type="button">Search map center</button>
+    <button id="locate-btn" type="button">📍 My location</button>
+  </div>
   <table id="markers-table">
     <thead>
       <tr>
@@ -53,7 +77,10 @@ let map;
 let infoWindow;
 let markersData = [];
 let userLocation = null;
+let userMarker = null;
 let markerObjects = [];
+let activeRow = null;
+let activePolygons = [];
 
 const SOURCE_LABELS = {
   europark: "EuroPark",
@@ -142,10 +169,37 @@ function updateNearby() {
     m.distance = haversine(userLocation.lat(), userLocation.lng(), m.lat, m.lng);
   });
 
-  const nearby = markersData.filter(m=>m.distance <= 1000).sort((a,b)=>a.distance-b.distance);
+  const maxDist = parseInt(document.getElementById("radius-select").value, 10) || 1000;
+  const provider = document.getElementById("provider-select").value;
+  const freeOnly = document.getElementById("free-only").checked;
+  const query = document.getElementById("filter-box").value.trim().toLowerCase();
+
+  activeRow = null;
+  activePolygons = [];
+
+  const nearby = markersData
+    .filter(m => m.distance <= maxDist)
+    .filter(m => provider === "all" || m.source === provider)
+    .filter(m => !freeOnly || m.freeMinutes > 0)
+    .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
+    .sort((a,b)=>a.distance-b.distance);
 
   nearby.forEach(m=>{
     const tr = document.createElement("tr");
+    const lotPolygons = [];
+
+    function selectLot(panToLot) {
+      if (activeRow) activeRow.classList.remove("active");
+      activePolygons.forEach(p => p.setOptions({ strokeWeight: 2, fillOpacity: 0.2 }));
+      tr.classList.add("active");
+      activeRow = tr;
+      lotPolygons.forEach(p => p.setOptions({ strokeWeight: 4, fillOpacity: 0.45 }));
+      activePolygons = lotPolygons;
+      if (panToLot) {
+        map.panTo({lat: m.lat, lng: m.lng});
+        map.setZoom(17);
+      }
+    }
 
     const titleCell = document.createElement("td");
     if (m.code) {
@@ -187,8 +241,7 @@ function updateNearby() {
     tr.appendChild(sourceCell);
 
     tr.addEventListener("click", ()=>{
-      map.panTo({lat: m.lat, lng: m.lng});
-      map.setZoom(17);
+      selectLot(true);
       infoWindow.setContent(buildInfoHtml(m));
       infoWindow.setPosition({lat: m.lat, lng: m.lng});
       infoWindow.open(map);
@@ -221,6 +274,8 @@ function updateNearby() {
     });
 
     marker.addListener("click", ()=>{
+      selectLot(false);
+      tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
       infoWindow.setContent(buildInfoHtml(m));
       infoWindow.open(map, marker);
     });
@@ -240,6 +295,7 @@ function updateNearby() {
           fillOpacity: 0.2,
           map: map
         });
+        lotPolygons.push(polygon);
         markerObjects.push(polygon);
       });
     }
@@ -272,32 +328,51 @@ async function initMap() {
     updateNearby();
   });
 
-  // Default location
-  if(navigator.geolocation) {
+  function updateUserMarker(loc) {
+    if (userMarker) userMarker.setMap(null);
+    userMarker = new google.maps.Marker({
+      position: loc,
+      map,
+      title: "You are here",
+      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "red", fillOpacity:1, strokeColor:"white", strokeWeight:2 }
+    });
+  }
+
+  function locateMe() {
+    if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(pos=>{
       userLocation = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
       map.panTo(userLocation);
       map.setZoom(16);
+      updateUserMarker(userLocation);
       updateNearby();
-
-      new google.maps.Marker({
-        position: userLocation,
-        map,
-        title: "You are here",
-        icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "red", fillOpacity:1, strokeColor:"white", strokeWeight:2 }
-      });
     }, ()=>{
-      userLocation = map.getCenter();
-      updateNearby();
+      if (!userLocation) {
+        userLocation = map.getCenter();
+        updateNearby();
+      }
     });
+  }
+
+  if (navigator.geolocation) {
+    locateMe();
   } else {
     userLocation = map.getCenter();
     updateNearby();
   }
 
-  map.addListener("click", e=>{
-    userLocation = e.latLng;
+  document.getElementById("filter-box").addEventListener("input", updateNearby);
+  document.getElementById("radius-select").addEventListener("change", updateNearby);
+  document.getElementById("provider-select").addEventListener("change", updateNearby);
+  document.getElementById("free-only").addEventListener("change", updateNearby);
+  document.getElementById("search-area-btn").addEventListener("click", ()=>{
+    userLocation = map.getCenter();
     updateNearby();
+  });
+  document.getElementById("locate-btn").addEventListener("click", locateMe);
+
+  map.addListener("click", ()=>{
+    if (infoWindow) infoWindow.close();
   });
 }
 </script>

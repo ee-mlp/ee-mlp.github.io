@@ -127,16 +127,16 @@ async function preloadData(){
   parkingData = Array.isArray(data) ? data : [];
 }
 
+const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32" };
+
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
-  const colors = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32" };
-
   return new google.maps.Marker({
     position: {lat,lng},
     icon: {
       url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40">
-          <circle cx="20" cy="20" r="20" fill="${colors[layer]}" />
+          <circle cx="20" cy="20" r="20" fill="${LAYER_COLORS[layer]}" />
           <text x="20" y="26" font-size="18" font-weight="bold" text-anchor="middle" fill="white">P</text>
         </svg>
       `),
@@ -148,14 +148,28 @@ function createParkingMarker(lat,lng,layer){
 function addMarkerToLayer(layer,marker){
   layers[layer].markers.push(marker);
   marker.setMap(layers[layer].visible?map:null);
-  if(globalClusterer) globalClusterer.addMarker(marker);
+}
+
+function updatePolygonsVisibility(){
+  const showPolygons = map && map.getZoom() >= 15;
+  Object.values(layers).forEach(layer=>{
+    const targetMap = (layer.visible && showPolygons) ? map : null;
+    layer.polygons.forEach(p=>p.setMap(targetMap));
+  });
 }
 
 function setLayerVisible(layer,visible){
   layers[layer].visible=visible;
   layers[layer].markers.forEach(m=>m.setMap(visible?map:null));
-  layers[layer].polygons.forEach(p=>p.setMap(visible?map:null));
-  if(globalClusterer) globalClusterer.repaint();
+  updatePolygonsVisibility();
+  if(globalClusterer){
+    globalClusterer.clearMarkers();
+    const visibleMarkers = [];
+    Object.values(layers).forEach(l=>{
+      if(l.visible) visibleMarkers.push(...l.markers);
+    });
+    globalClusterer.addMarkers(visibleMarkers);
+  }
 }
 
 function formatOccupancyBadge(occ) {
@@ -198,6 +212,23 @@ function createParkingMarkers(){
       infoWindow.setContent(html);
       infoWindow.open(map,marker);
     });
+
+    if(Array.isArray(zone.polygons)){
+      const color = LAYER_COLORS[zone.source] || "#000";
+      zone.polygons.forEach(ring=>{
+        const path = ring.map(pt=>({lat:pt[0],lng:pt[1]}));
+        const polygon = new google.maps.Polygon({
+          paths: path,
+          strokeColor: color,
+          strokeOpacity: 0.8,
+          strokeWeight: 2,
+          fillColor: color,
+          fillOpacity: 0.2,
+          map: null
+        });
+        layers[zone.source].polygons.push(polygon);
+      });
+    }
   });
 }
 
@@ -216,6 +247,8 @@ async function initMap(){
   
   globalClusterer=new markerClusterer.MarkerClusterer({map});
   Object.values(layers).forEach(layer=>layer.markers.forEach(m=>globalClusterer.addMarker(m)));
+  map.addListener("zoom_changed", updatePolygonsVisibility);
+  updatePolygonsVisibility();
 
   // Layer toggles
   document.getElementById("europarkToggle").addEventListener("change",e=>setLayerVisible("europark",e.target.checked));
