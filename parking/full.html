@@ -57,7 +57,7 @@ html, body { height: 100%; margin: 0; padding: 0; }
 
 @media(max-width:600px){
   #layers-control { font-size:12px; padding:6px; }
-  #search-box { font-size:14px; padding:6px 10px; }
+  #search-box { font-size:16px; padding:8px 12px; }
   #geolocate-btn { width:40px; height:40px; font-size:20px; }
 }
 .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
@@ -285,10 +285,14 @@ async function initMap(){
   const qZoom = parseInt(params.get("z"), 10);
   const hasQueryPos = Number.isFinite(qLat) && Number.isFinite(qLng);
 
+  const isMobile = window.innerWidth <= 768;
   map=new google.maps.Map(document.getElementById("map"),{
     center: hasQueryPos ? {lat:qLat,lng:qLng} : {lat:59.437,lng:24.753},
     zoom: Number.isFinite(qZoom) ? qZoom : 13,
-    mapId:"PARKING_MAP_ID"
+    mapId:"PARKING_MAP_ID",
+    mapTypeControl: !isMobile,
+    streetViewControl: !isMobile,
+    fullscreenControl: !isMobile
   });
   document.getElementById("nearby-list-link").addEventListener("click",(e)=>{
     const c = map.getCenter();
