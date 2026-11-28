@@ -19,7 +19,8 @@ a { text-decoration: none; color: inherit; }
 #controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
 #controls-bar input[type="text"], #controls-bar select, #controls-bar button { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
 #controls-bar button { background: #fff; cursor: pointer; }
-#controls-bar button:hover { background: #f5f5f5; }
+#controls-bar button:hover, #full-map-link:hover { background: #f5f5f5; }
+#full-map-link { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; background: #fff; display: inline-block; }
 #filter-box { flex: 1 1 160px; max-width: 240px; }
 .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; vertical-align: middle; }
 .badge-code { background: #e8eaed; color: #202124; margin-right: 6px; font-family: monospace; }
@@ -30,10 +31,29 @@ a { text-decoration: none; color: inherit; }
 .iw-wrap { font-size: 13px; line-height: 1.45; max-width: 260px; }
 .iw-nav { margin-top: 6px; display: flex; gap: 10px; }
 .iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
+#status-banner { display: none; padding: 8px 12px; font-size: 13px; text-align: center; background: #e8f0fe; color: #1967d2; }
+#status-banner.error { background: #fdecea; color: #b71c1c; }
+#status-banner button { margin-left: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; font-size: 12px; }
+#mobile-view-toggle { display: none; }
+@media (max-width: 768px) {
+  body { display: flex; flex-direction: column; height: 100%; }
+  #mobile-view-toggle { display: flex; gap: 6px; padding: 6px 10px; background: #f8f9fa; border-bottom: 1px solid #ddd; }
+  #mobile-view-toggle button { flex: 1; padding: 7px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  #mobile-view-toggle button.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  body.view-map #map { flex: 1; height: auto; display: block; }
+  body.view-map #table-container { display: none; }
+  body.view-list #map { display: none; }
+  body.view-list #table-container { flex: 1; height: auto; display: block; }
+}
 </style>
 </head>
-<body>
+<body class="view-map">
 
+<div id="status-banner"></div>
+<div id="mobile-view-toggle">
+  <button id="show-map-btn" class="active" type="button">Map</button>
+  <button id="show-list-btn" type="button">List</button>
+</div>
 <div id="search-container">
   <input id="search-box" type="text" placeholder="Search address...">
 </div>
@@ -58,6 +78,7 @@ a { text-decoration: none; color: inherit; }
     <label><input type="checkbox" id="free-only"> Free time</label>
     <button id="search-area-btn" type="button">Search map center</button>
     <button id="locate-btn" type="button">📍 My location</button>
+    <a id="full-map-link" href="full.html">🗺️ Full map</a>
   </div>
   <table id="markers-table">
     <thead>
@@ -114,9 +135,43 @@ function buildInfoHtml(m) {
   return `<div class="iw-wrap">${codeBadge}<b>${escapeHtml(m.title)}</b>${m.address ? `<br>${escapeHtml(m.address)}` : ""}${(occBadge || freeBadge) ? `<div style="margin-top:4px">${occBadge}${occTime}${freeBadge}</div>` : ""}${pricesHtml}<div style="margin-top:4px;color:#555"><i>${escapeHtml(m.source)}</i></div>${navHtml}</div>`;
 }
 
+function setStatus(message, isError = false, onRetry = null) {
+  const banner = document.getElementById("status-banner");
+  if (!message) {
+    banner.style.display = "none";
+    banner.textContent = "";
+    banner.classList.remove("error");
+    return;
+  }
+  banner.style.display = "block";
+  banner.classList.toggle("error", isError);
+  banner.textContent = message;
+  if (onRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Retry";
+    btn.addEventListener("click", onRetry);
+    banner.appendChild(btn);
+  }
+}
+
 // Preload data
 async function preloadData() {
-  const data = await fetch("https://mlp.ee/parking/parking.json").then(r=>r.json()).catch(()=>[]);
+  setStatus("Loading parking data...");
+  let data;
+  try {
+    const res = await fetch("https://mlp.ee/parking/parking.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+    setStatus("");
+  } catch (err) {
+    console.error("Failed to load parking.json:", err);
+    setStatus("Failed to load parking data.", true, async () => {
+      await preloadData();
+      updateNearby();
+    });
+    return;
+  }
 
   markersData = [];
 
@@ -183,6 +238,17 @@ function updateNearby() {
     .filter(m => !freeOnly || m.freeMinutes > 0)
     .filter(m => !query || `${m.code} ${m.title} ${m.address}`.toLowerCase().includes(query))
     .sort((a,b)=>a.distance-b.distance);
+
+  if (nearby.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 4;
+    td.style.textAlign = "center";
+    td.style.color = "#666";
+    td.textContent = markersData.length ? "No parking lots match your filters." : "No parking data loaded.";
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
 
   nearby.forEach(m=>{
     const tr = document.createElement("tr");
@@ -306,9 +372,20 @@ function updateNearby() {
 async function initMap() {
   await preloadData();
 
+  const params = new URLSearchParams(window.location.search);
+  const qLat = parseFloat(params.get("lat"));
+  const qLng = parseFloat(params.get("lng"));
+  const qZoom = parseInt(params.get("z"), 10);
+  const hasQueryPos = Number.isFinite(qLat) && Number.isFinite(qLng);
+
   map = new google.maps.Map(document.getElementById("map"), {
-    center: {lat: 59.437, lng: 24.753},
-    zoom: 13
+    center: hasQueryPos ? {lat: qLat, lng: qLng} : {lat: 59.437, lng: 24.753},
+    zoom: Number.isFinite(qZoom) ? qZoom : 13
+  });
+
+  document.getElementById("full-map-link").addEventListener("click", (e)=>{
+    const c = map.getCenter();
+    e.currentTarget.href = `full.html?lat=${c.lat().toFixed(6)}&lng=${c.lng().toFixed(6)}&z=${map.getZoom()}`;
   });
 
   infoWindow = new google.maps.InfoWindow();
@@ -354,7 +431,10 @@ async function initMap() {
     });
   }
 
-  if (navigator.geolocation) {
+  if (hasQueryPos) {
+    userLocation = new google.maps.LatLng(qLat, qLng);
+    updateNearby();
+  } else if (navigator.geolocation) {
     locateMe();
   } else {
     userLocation = map.getCenter();
@@ -370,6 +450,20 @@ async function initMap() {
     updateNearby();
   });
   document.getElementById("locate-btn").addEventListener("click", locateMe);
+
+  document.getElementById("show-map-btn").addEventListener("click", ()=>{
+    document.body.classList.remove("view-list");
+    document.body.classList.add("view-map");
+    document.getElementById("show-map-btn").classList.add("active");
+    document.getElementById("show-list-btn").classList.remove("active");
+    google.maps.event.trigger(map, "resize");
+  });
+  document.getElementById("show-list-btn").addEventListener("click", ()=>{
+    document.body.classList.remove("view-map");
+    document.body.classList.add("view-list");
+    document.getElementById("show-list-btn").classList.add("active");
+    document.getElementById("show-map-btn").classList.remove("active");
+  });
 
   map.addListener("click", ()=>{
     if (infoWindow) infoWindow.close();

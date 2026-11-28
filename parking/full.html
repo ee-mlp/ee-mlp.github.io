@@ -22,6 +22,8 @@ html, body { height: 100%; margin: 0; padding: 0; }
   font-size: 14px;
 }
 #layers-control div.version { font-size: 12px; color: #555; margin-top: 4px; }
+#nearby-list-link { display: inline-block; margin-top: 6px; padding: 4px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #202124; text-decoration: none; font-size: 13px; }
+#nearby-list-link:hover { background: #f5f5f5; }
 
 /* Search box */
 #search-box {
@@ -67,10 +69,14 @@ html, body { height: 100%; margin: 0; padding: 0; }
 .iw-wrap { font-family: Arial, sans-serif; font-size: 13px; line-height: 1.45; max-width: 260px; }
 .iw-nav { margin-top: 6px; display: flex; gap: 10px; }
 .iw-nav a { color: #1a73e8; font-weight: 600; text-decoration: underline; }
+#status-banner { display: none; position: absolute; top: 56px; left: 50%; transform: translateX(-50%); z-index: 20; padding: 6px 12px; border-radius: 6px; font-family: Arial, sans-serif; font-size: 13px; background: rgba(232,240,254,0.96); color: #1967d2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+#status-banner.error { background: rgba(253,236,234,0.96); color: #b71c1c; }
+#status-banner button { margin-left: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; font-size: 12px; }
 </style>
 </head>
 <body>
 
+<div id="status-banner"></div>
 <input id="search-box" type="text" placeholder="Search address">
 <div id="geolocate-btn">📍</div>
 
@@ -78,7 +84,8 @@ html, body { height: 100%; margin: 0; padding: 0; }
   <label><input type="checkbox" id="europarkToggle" checked> EuroPark</label><br>
   <label><input type="checkbox" id="snabbToggle" checked> Snabb</label><br>
   <label><input type="checkbox" id="yhisteenusedToggle" checked> Yhisteenused</label><br>
-  <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label>
+  <label><input type="checkbox" id="ulemistecityToggle" checked> Ülemiste City</label><br>
+  <a id="nearby-list-link" href="index.html">📋 Nearby list</a>
   <div class="version">Version: v0.3.5</div>
 </div>
 
@@ -107,6 +114,26 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function setStatus(message, isError = false, onRetry = null) {
+  const banner = document.getElementById("status-banner");
+  if (!message) {
+    banner.style.display = "none";
+    banner.textContent = "";
+    banner.classList.remove("error");
+    return;
+  }
+  banner.style.display = "block";
+  banner.classList.toggle("error", isError);
+  banner.textContent = message;
+  if (onRetry) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Retry";
+    btn.addEventListener("click", onRetry);
+    banner.appendChild(btn);
+  }
+}
+
 // Fetch & cache helper
 async function fetchAndCache(url,key,maxAge=3600000){
   try{
@@ -116,6 +143,7 @@ async function fetchAndCache(url,key,maxAge=3600000){
       if(Date.now()-parsed.timestamp<maxAge) return parsed.data;
     }
     const res = await fetch(url);
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     localStorage.setItem(key, JSON.stringify({data, timestamp:Date.now()}));
     return data;
@@ -123,8 +151,19 @@ async function fetchAndCache(url,key,maxAge=3600000){
 }
 
 async function preloadData(){
+  setStatus("Loading parking data...");
   const data = await fetchAndCache("https://mlp.ee/parking/parking.json","cache_parking_v1");
-  parkingData = Array.isArray(data) ? data : [];
+  if (!Array.isArray(data)) {
+    parkingData = [];
+    setStatus("Failed to load parking data.", true, async () => {
+      await preloadData();
+      createParkingMarkers();
+      setLayerVisible("europark", layers.europark.visible);
+    });
+    return;
+  }
+  parkingData = data;
+  setStatus("");
 }
 
 const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF", ulemistecity:"#2E7D32" };
@@ -234,10 +273,20 @@ function createParkingMarkers(){
 
 // Initialize map
 async function initMap(){
+  const params = new URLSearchParams(window.location.search);
+  const qLat = parseFloat(params.get("lat"));
+  const qLng = parseFloat(params.get("lng"));
+  const qZoom = parseInt(params.get("z"), 10);
+  const hasQueryPos = Number.isFinite(qLat) && Number.isFinite(qLng);
+
   map=new google.maps.Map(document.getElementById("map"),{
-    center:{lat:59.437,lng:24.753},
-    zoom:13,
+    center: hasQueryPos ? {lat:qLat,lng:qLng} : {lat:59.437,lng:24.753},
+    zoom: Number.isFinite(qZoom) ? qZoom : 13,
     mapId:"PARKING_MAP_ID"
+  });
+  document.getElementById("nearby-list-link").addEventListener("click",(e)=>{
+    const c = map.getCenter();
+    e.currentTarget.href = `index.html?lat=${c.lat().toFixed(6)}&lng=${c.lng().toFixed(6)}&z=${map.getZoom()}`;
   });
   infoWindow=new google.maps.InfoWindow();
   
