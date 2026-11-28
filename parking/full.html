@@ -207,20 +207,22 @@ const LAYER_COLORS = { europark:"#000", snabb:"#FFD700", yhisteenused:"#1E90FF",
 // Create SVG "P" marker
 function createParkingMarker(lat,lng,layer){
   const isZone = layer === "tallinn" || layer === "parnu";
-  const size = isZone ? 28 : 40;
+  const w = isZone ? 22 : 28;
+  const h = isZone ? 28 : 36;
   const textColor = layer === "snabb" ? "#000" : "#fff";
-  const fontSize = isZone ? 13 : 18;
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 32 42">
+      <path d="M16 2C8.82 2 3 7.82 3 15c0 9.75 13 24 13 24s13-14.25 13-24C29 7.82 23.18 2 16 2z"
+            fill="${LAYER_COLORS[layer]}" fill-opacity="${isZone ? 0.85 : 1}" stroke="#fff" stroke-width="2.2"/>
+      <text x="16" y="20" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="${textColor}">P</text>
+    </svg>`;
   return new google.maps.Marker({
     position: {lat,lng},
     zIndex: isZone ? 1 : 5,
     icon: {
-      url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="20" fill="${LAYER_COLORS[layer]}" fill-opacity="${isZone ? 0.75 : 1}" />
-          <text x="20" y="26" font-size="${fontSize}" font-weight="bold" text-anchor="middle" fill="${textColor}">P</text>
-        </svg>
-      `),
-      scaledSize: new google.maps.Size(size,size),
+      url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim()),
+      scaledSize: new google.maps.Size(w, h),
+      anchor: new google.maps.Point(w / 2, h)
     }
   });
 }
