@@ -28416,9 +28416,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 2.0,
-        "hourly_equivalent": 4.0,
-        "raw": "2 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -28434,7 +28434,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 4.0,
+    "hourly_rate": 0.0,
     "daily_rate": 20.0,
     "monthly_rate": null
   },
@@ -28634,7 +28634,7 @@
         "name": "Kuukaart",
         "price": 49.0,
         "max_count": 175,
-        "available_count": 30
+        "available_count": 29
       }
     ],
     "payment_methods": [],
@@ -28716,7 +28716,7 @@
         "name": "Kuukaart",
         "price": 80.0,
         "max_count": 20,
-        "available_count": 1
+        "available_count": 0
       }
     ],
     "payment_methods": [],
@@ -29747,8 +29747,8 @@
       {
         "name": "Kuukaart",
         "price": 130.0,
-        "max_count": 30,
-        "available_count": 19
+        "max_count": 20,
+        "available_count": 9
       }
     ],
     "payment_methods": [],
@@ -31808,7 +31808,7 @@
     "lng": 24.725561,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -31818,9 +31818,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 3.0,
+        "hourly_equivalent": 6.0,
+        "raw": "3 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -31871,7 +31871,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 6.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32406,9 +32406,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32443,7 +32443,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 4.0,
     "monthly_rate": null
   },
@@ -33717,9 +33717,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -33788,7 +33788,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -33804,7 +33804,7 @@
     "lng": 24.750694,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -33814,9 +33814,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.25,
-        "hourly_equivalent": 2.5,
-        "raw": "1.25 EUR / 30 min",
+        "amount": 2.5,
+        "hourly_equivalent": 5.0,
+        "raw": "2.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -33851,7 +33851,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.5,
+    "hourly_rate": 5.0,
     "daily_rate": 10.0,
     "monthly_rate": null
   },
@@ -35092,9 +35092,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39109,7 +39109,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 3.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -39135,9 +39135,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -49186,7 +49186,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -49757,7 +49757,7 @@
         "name": "Kuukaart",
         "price": 110.0,
         "max_count": 30,
-        "available_count": 1
+        "available_count": 0
       }
     ],
     "payment_methods": [],
@@ -51357,9 +51357,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51410,7 +51410,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -51480,9 +51480,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51577,7 +51577,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 2.0,
     "daily_rate": 8.0,
     "monthly_rate": null
   },
@@ -54026,7 +54026,7 @@
         "name": "Kuukaart",
         "price": 70.0,
         "max_count": 15,
-        "available_count": 8
+        "available_count": 7
       }
     ],
     "payment_methods": [],
@@ -54292,7 +54292,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 10,
-        "available_count": 10
+        "available_count": 9
       }
     ],
     "payment_methods": [],
@@ -59834,7 +59834,7 @@
     "lng": 24.744583,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -63002,7 +63002,7 @@
         "name": "Kuukaart",
         "price": 125.0,
         "max_count": 20,
-        "available_count": 15
+        "available_count": 14
       }
     ],
     "payment_methods": [],
@@ -65923,7 +65923,7 @@
         "name": "Kuukaart",
         "price": 50.0,
         "max_count": 20,
-        "available_count": 4
+        "available_count": 3
       }
     ],
     "payment_methods": [],
@@ -67821,7 +67821,7 @@
     "lng": 24.723104,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -68558,7 +68558,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 40,
-        "available_count": 27
+        "available_count": 26
       }
     ],
     "payment_methods": [],
@@ -113378,9 +113378,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 10,
-      "free": 203,
-      "updated_at": "2026-11-30 17:59:44"
+      "occupied": 7,
+      "free": 206,
+      "updated_at": "2026-11-30 18:36:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113436,9 +113436,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 155,
-      "free": 150,
-      "updated_at": "2026-11-30 17:59:45"
+      "occupied": 125,
+      "free": 180,
+      "updated_at": "2026-11-30 18:36:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113494,9 +113494,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 62,
-      "free": 215,
-      "updated_at": "2026-11-30 17:59:45"
+      "occupied": 49,
+      "free": 228,
+      "updated_at": "2026-11-30 18:36:49"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113552,9 +113552,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 133,
-      "free": 337,
-      "updated_at": "2026-11-30 17:59:44"
+      "occupied": 113,
+      "free": 357,
+      "updated_at": "2026-11-30 18:36:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113610,9 +113610,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 177,
-      "free": 716,
-      "updated_at": "2026-11-30 17:59:44"
+      "occupied": 138,
+      "free": 755,
+      "updated_at": "2026-11-30 18:36:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113668,9 +113668,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 14,
-      "free": 515,
-      "updated_at": "2026-11-30 17:59:44"
+      "occupied": 5,
+      "free": 524,
+      "updated_at": "2026-11-30 18:36:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113729,9 +113729,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 73,
-      "free": 447,
-      "updated_at": "2026-11-30 17:59:45"
+      "occupied": 41,
+      "free": 479,
+      "updated_at": "2026-11-30 18:36:48"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -129850,116 +129850,6 @@
     "monthly_rate": null
   },
   {
-    "id": "yhisteenused:5684",
-    "source": "yhisteenused",
-    "source_id": "5684",
-    "code": "YT27",
-    "name": "Mahtra 46 tsoon YT27",
-    "address": "Mahtra 46, Tallinn",
-    "city": null,
-    "lat": 59.438185,
-    "lng": 24.877679,
-    "url": null,
-    "opened": "24/7",
-    "is_open": null,
-    "parking_type": "Avatud parkla",
-    "capacity": null,
-    "occupancy": null,
-    "free_minutes": null,
-    "currency": "EUR",
-    "prices": [
-      {
-        "duration": "30 min",
-        "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / Iga alustatud 30 minutit",
-        "restrictions": []
-      },
-      {
-        "duration": "1 h",
-        "period_minutes": 60,
-        "amount": 1.0,
-        "hourly_equivalent": 1.0,
-        "raw": "1 EUR / 1 tund",
-        "restrictions": []
-      },
-      {
-        "duration": "24 h",
-        "period_minutes": 1440,
-        "amount": 4.0,
-        "hourly_equivalent": null,
-        "raw": "4 EUR / 1 kalendripäev",
-        "restrictions": []
-      },
-      {
-        "duration": "1 month",
-        "period_minutes": 43200,
-        "amount": 29.0,
-        "hourly_equivalent": null,
-        "raw": "29 EUR / 1 kuu",
-        "restrictions": []
-      }
-    ],
-    "monthly_passes": [],
-    "payment_methods": [
-      "Parkner",
-      "SMS"
-    ],
-    "features": [],
-    "polygons": [
-      [
-        [
-          59.43832979903671,
-          24.877849976410477
-        ],
-        [
-          59.43834105047311,
-          24.877813096036522
-        ],
-        [
-          59.43827047321934,
-          24.877483854879944
-        ],
-        [
-          59.43821387492876,
-          24.877141873230546
-        ],
-        [
-          59.438125908722924,
-          24.877094934572785
-        ],
-        [
-          59.4380989732886,
-          24.877066100825875
-        ],
-        [
-          59.43805294433213,
-          24.877035925974457
-        ],
-        [
-          59.43803112317537,
-          24.87704531370601
-        ],
-        [
-          59.438164095631066,
-          24.877981404652207
-        ],
-        [
-          59.43824524266775,
-          24.878402511467545
-        ],
-        [
-          59.43841571900165,
-          24.878260354389756
-        ]
-      ]
-    ],
-    "hourly_rate": 1.0,
-    "daily_rate": 4.0,
-    "monthly_rate": 29.0
-  },
-  {
     "id": "yhisteenused:5981",
     "source": "yhisteenused",
     "source_id": "5981",
@@ -139477,6 +139367,180 @@
       ]
     ],
     "hourly_rate": 2.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "yhisteenused:8826",
+    "source": "yhisteenused",
+    "source_id": "8826",
+    "code": "YT184",
+    "name": "Linnamäe tee 40 tsoon YT184",
+    "address": "Linnamäe tee 40",
+    "city": null,
+    "lat": 59.448823,
+    "lng": 24.887385,
+    "url": null,
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Avatud parkla",
+    "capacity": null,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "30 min",
+        "period_minutes": 30,
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / Iga alustatud 30 minutit",
+        "restrictions": []
+      },
+      {
+        "duration": "1 h",
+        "period_minutes": 60,
+        "amount": 4.0,
+        "hourly_equivalent": 4.0,
+        "raw": "4 EUR / 1 tund",
+        "restrictions": []
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [
+      "Parkimisäpid",
+      "Parkner",
+      "SMS"
+    ],
+    "features": [],
+    "polygons": [
+      [
+        [
+          59.44890710308213,
+          24.887468671182752
+        ],
+        [
+          59.44891051154269,
+          24.887393569330335
+        ],
+        [
+          59.44875917556178,
+          24.887350653986097
+        ],
+        [
+          59.44875508539075,
+          24.887424414734006
+        ]
+      ]
+    ],
+    "hourly_rate": 4.0,
+    "daily_rate": null,
+    "monthly_rate": null
+  },
+  {
+    "id": "yhisteenused:8830",
+    "source": "yhisteenused",
+    "source_id": "8830",
+    "code": "YT185",
+    "name": "Punane tn 43 tsoon YT185",
+    "address": "Punane tn 43",
+    "city": null,
+    "lat": 59.434659,
+    "lng": 24.831919,
+    "url": null,
+    "opened": "24/7",
+    "is_open": null,
+    "parking_type": "Avatud parkla",
+    "capacity": null,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "30 min",
+        "period_minutes": 30,
+        "amount": 1.25,
+        "hourly_equivalent": 2.5,
+        "raw": "1.25 EUR / Iga alustatud 30 minutit",
+        "restrictions": []
+      },
+      {
+        "duration": "1 h",
+        "period_minutes": 60,
+        "amount": 2.5,
+        "hourly_equivalent": 2.5,
+        "raw": "2.5 EUR / 1 tund",
+        "restrictions": []
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [
+      "Parkimisäpid",
+      "Parkner",
+      "SMS"
+    ],
+    "features": [],
+    "polygons": [
+      [
+        [
+          59.434640325106955,
+          24.831366183733337
+        ],
+        [
+          59.43465532865728,
+          24.83144396779477
+        ],
+        [
+          59.43441117914866,
+          24.83169073102414
+        ],
+        [
+          59.434394811520825,
+          24.831599535917633
+        ],
+        [
+          59.434583038762874,
+          24.83142251012265
+        ]
+      ],
+      [
+        [
+          59.43475714036559,
+          24.831891896700256
+        ],
+        [
+          59.43472304148066,
+          24.83192676541745
+        ],
+        [
+          59.43475986827492,
+          24.832098426794403
+        ],
+        [
+          59.434792603169484,
+          24.832066240286224
+        ]
+      ],
+      [
+        [
+          59.43456896341494,
+          24.832051495955668
+        ],
+        [
+          59.43452122470092,
+          24.832085023568354
+        ],
+        [
+          59.43455941567753,
+          24.832278142617426
+        ],
+        [
+          59.434608518298404,
+          24.83223925058671
+        ]
+      ]
+    ],
+    "hourly_rate": 2.5,
     "daily_rate": null,
     "monthly_rate": null
   }
