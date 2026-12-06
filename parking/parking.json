@@ -28876,7 +28876,7 @@
         "name": "Kuukaart",
         "price": 49.0,
         "max_count": 175,
-        "available_count": 35
+        "available_count": 34
       }
     ],
     "payment_methods": [],
@@ -35334,9 +35334,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.5,
-        "hourly_equivalent": 3.0,
-        "raw": "1.5 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39351,7 +39351,7 @@
         ]
       ]
     ],
-    "hourly_rate": 3.0,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -49833,7 +49833,7 @@
     "lng": 26.722303,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -55539,7 +55539,7 @@
         "name": "Kuukaart",
         "price": 59.0,
         "max_count": 5,
-        "available_count": 4
+        "available_count": 3
       }
     ],
     "payment_methods": [],
@@ -113754,7 +113754,7 @@
       "total": 213,
       "occupied": 2,
       "free": 211,
-      "updated_at": "2026-12-06 12:30:04"
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113810,9 +113810,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 83,
-      "free": 222,
-      "updated_at": "2026-12-06 12:30:05"
+      "occupied": 66,
+      "free": 239,
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113868,9 +113868,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 28,
-      "free": 249,
-      "updated_at": "2026-12-06 12:30:05"
+      "occupied": 29,
+      "free": 248,
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113926,9 +113926,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 83,
-      "free": 387,
-      "updated_at": "2026-12-06 12:30:04"
+      "occupied": 88,
+      "free": 382,
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113984,9 +113984,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 82,
-      "free": 811,
-      "updated_at": "2026-12-06 12:30:04"
+      "occupied": 87,
+      "free": 806,
+      "updated_at": "2026-12-06 16:13:46"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114042,9 +114042,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 4,
-      "free": 525,
-      "updated_at": "2026-12-06 12:30:04"
+      "occupied": 6,
+      "free": 523,
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114103,9 +114103,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 23,
-      "free": 497,
-      "updated_at": "2026-12-06 12:30:05"
+      "occupied": 24,
+      "free": 496,
+      "updated_at": "2026-12-06 16:13:47"
     },
     "free_minutes": null,
     "currency": "EUR",
