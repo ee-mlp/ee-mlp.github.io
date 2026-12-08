@@ -25797,6 +25797,56 @@
     "monthly_rate": null
   },
   {
+    "id": "europark:1198",
+    "source": "europark",
+    "source_id": "1198",
+    "code": "EP524",
+    "name": "Katusepapi 2",
+    "address": "Katusepapi 2",
+    "city": "Tallinn",
+    "lat": 59.427684,
+    "lng": 24.782032,
+    "url": "https://www.europark.ee/#SelfService.Lot.popInfoBox/1198",
+    "opened": null,
+    "is_open": null,
+    "parking_type": "open",
+    "capacity": 8,
+    "occupancy": null,
+    "free_minutes": null,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "30 min",
+        "period_minutes": 30,
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1.00 EUR / 30 minutit",
+        "restrictions": [
+          "Terve päev"
+        ]
+      },
+      {
+        "duration": "24 h",
+        "period_minutes": 1440,
+        "amount": 5.0,
+        "hourly_equivalent": null,
+        "raw": "5.00 EUR / 24 tundi",
+        "restrictions": [
+          "Terve päev"
+        ]
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [
+      "mobile"
+    ],
+    "features": [],
+    "polygons": [],
+    "hourly_rate": 2.0,
+    "daily_rate": 5.0,
+    "monthly_rate": null
+  },
+  {
     "id": "parnu:2",
     "source": "parnu",
     "source_id": "2",
@@ -28658,9 +28708,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 2.0,
+        "hourly_equivalent": 4.0,
+        "raw": "2 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -28676,7 +28726,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 0.0,
+    "hourly_rate": 4.0,
     "daily_rate": 20.0,
     "monthly_rate": null
   },
@@ -28876,7 +28926,7 @@
         "name": "Kuukaart",
         "price": 49.0,
         "max_count": 175,
-        "available_count": 37
+        "available_count": 34
       }
     ],
     "payment_methods": [],
@@ -28958,7 +29008,7 @@
         "name": "Kuukaart",
         "price": 80.0,
         "max_count": 20,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -29245,7 +29295,7 @@
         "name": "Kuukaart",
         "price": 45.0,
         "max_count": 20,
-        "available_count": 5
+        "available_count": 3
       }
     ],
     "payment_methods": [],
@@ -29990,7 +30040,7 @@
         "name": "Kuukaart",
         "price": 130.0,
         "max_count": 20,
-        "available_count": 10
+        "available_count": 9
       }
     ],
     "payment_methods": [],
@@ -32809,7 +32859,7 @@
         "name": "Kuukaart",
         "price": 79.0,
         "max_count": 35,
-        "available_count": 12
+        "available_count": 11
       }
     ],
     "payment_methods": [],
@@ -33646,7 +33696,7 @@
         "name": "Kuukaart",
         "price": 119.0,
         "max_count": 250,
-        "available_count": 102
+        "available_count": 101
       }
     ],
     "payment_methods": [],
@@ -34695,7 +34745,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 40,
-        "available_count": 15
+        "available_count": 14
       }
     ],
     "payment_methods": [],
@@ -34907,7 +34957,7 @@
         "name": "Kuukaart",
         "price": 40.0,
         "max_count": 30,
-        "available_count": 26
+        "available_count": 25
       }
     ],
     "payment_methods": [],
@@ -35080,7 +35130,7 @@
         "name": "Kuukaart",
         "price": 79.0,
         "max_count": 26,
-        "available_count": 10
+        "available_count": 9
       }
     ],
     "payment_methods": [],
@@ -49833,7 +49883,7 @@
     "lng": 26.722303,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -54620,7 +54670,7 @@
         "name": "Kuukaart",
         "price": 30.0,
         "max_count": 8,
-        "available_count": 1
+        "available_count": 0
       }
     ],
     "payment_methods": [],
@@ -55349,7 +55399,7 @@
         "name": "Kuukaart",
         "price": 40.0,
         "max_count": 50,
-        "available_count": 14
+        "available_count": 13
       }
     ],
     "payment_methods": [],
@@ -59975,7 +60025,7 @@
         "name": "Kuukaart",
         "price": 40.0,
         "max_count": 20,
-        "available_count": 15
+        "available_count": 14
       }
     ],
     "payment_methods": [],
@@ -62608,8 +62658,8 @@
       {
         "name": "Kuukaart",
         "price": 120.0,
-        "max_count": 46,
-        "available_count": 2
+        "max_count": 45,
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -65052,7 +65102,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 11,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -113752,9 +113802,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 102,
-      "free": 111,
-      "updated_at": "2026-12-08 10:34:14"
+      "occupied": 15,
+      "free": 198,
+      "updated_at": "2026-12-08 18:15:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113810,9 +113860,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 297,
-      "free": 8,
-      "updated_at": "2026-12-08 10:34:14"
+      "occupied": 137,
+      "free": 168,
+      "updated_at": "2026-12-08 18:15:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113868,9 +113918,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 230,
-      "free": 47,
-      "updated_at": "2026-12-08 10:34:14"
+      "occupied": 60,
+      "free": 217,
+      "updated_at": "2026-12-08 18:15:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113926,9 +113976,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 380,
-      "free": 90,
-      "updated_at": "2026-12-08 10:34:13"
+      "occupied": 127,
+      "free": 343,
+      "updated_at": "2026-12-08 18:15:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -113984,9 +114034,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 696,
-      "free": 197,
-      "updated_at": "2026-12-08 10:34:13"
+      "occupied": 177,
+      "free": 716,
+      "updated_at": "2026-12-08 18:15:04"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114042,9 +114092,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 82,
-      "free": 447,
-      "updated_at": "2026-12-08 10:34:13"
+      "occupied": 23,
+      "free": 506,
+      "updated_at": "2026-12-08 18:15:04"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114103,9 +114153,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 346,
-      "free": 174,
-      "updated_at": "2026-12-08 10:34:14"
+      "occupied": 58,
+      "free": 462,
+      "updated_at": "2026-12-08 18:15:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -138834,14 +138884,6 @@
         "hourly_equivalent": 2.0,
         "raw": "2 EUR / 1 tund",
         "restrictions": []
-      },
-      {
-        "duration": "24 h",
-        "period_minutes": 1440,
-        "amount": 5.0,
-        "hourly_equivalent": null,
-        "raw": "5 EUR / 1 kalendripäev",
-        "restrictions": []
       }
     ],
     "monthly_passes": [],
@@ -138900,7 +138942,7 @@
       ]
     ],
     "hourly_rate": 2.0,
-    "daily_rate": 5.0,
+    "daily_rate": null,
     "monthly_rate": null
   },
   {
@@ -139420,12 +139462,12 @@
     "source_id": "8645",
     "code": "YT180",
     "name": "Koidu tn 47 // Suur-Ameerika tn 49 tsoon YT180",
-    "address": "Koidu tn 47 // Suur-Ameerika tn 49 tsoon YT180",
+    "address": "Koidu tn 47 // Suur-Ameerika tn 49",
     "city": null,
     "lat": 59.428081,
     "lng": 24.731778,
     "url": null,
-    "opened": null,
+    "opened": "24/7",
     "is_open": null,
     "parking_type": "Avatud parkla",
     "capacity": null,
@@ -139487,12 +139529,12 @@
     "source_id": "8646",
     "code": "YT183",
     "name": "Sõle tn 25a tsoon YT183",
-    "address": "Sõle tn 25a tsoon YT183",
+    "address": "Sõle tn 25a",
     "city": null,
     "lat": 59.438241,
     "lng": 24.708093,
     "url": null,
-    "opened": null,
+    "opened": "24/7",
     "is_open": null,
     "parking_type": "Avatud parkla",
     "capacity": null,
@@ -139576,7 +139618,7 @@
     "source_id": "8647",
     "code": "YT181",
     "name": "Mustakivi tee 2 tsoon YT181",
-    "address": "Mustakivi tee 2 tsoon YT181",
+    "address": "Mustakivi tee 2",
     "city": null,
     "lat": 59.437069,
     "lng": 24.874551,
@@ -139679,12 +139721,12 @@
     "source_id": "8648",
     "code": "YT182",
     "name": "Veesaare tee 2 tsoon YT182",
-    "address": "Veesaare tee 2 tsoon YT182",
+    "address": "Veesaare tee 2",
     "city": null,
     "lat": 59.401521,
     "lng": 24.812595,
     "url": null,
-    "opened": null,
+    "opened": "24/7",
     "is_open": null,
     "parking_type": "Avatud parkla",
     "capacity": null,
