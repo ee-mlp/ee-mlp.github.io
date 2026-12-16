@@ -28902,7 +28902,7 @@
         "name": "Kuukaart",
         "price": 49.0,
         "max_count": 175,
-        "available_count": 27
+        "available_count": 25
       }
     ],
     "payment_methods": [],
@@ -29043,9 +29043,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.0,
-        "hourly_equivalent": 2.0,
-        "raw": "1 EUR / 30 min",
+        "amount": 2.0,
+        "hourly_equivalent": 4.0,
+        "raw": "2 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -29087,7 +29087,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.0,
+    "hourly_rate": 4.0,
     "daily_rate": 20.0,
     "monthly_rate": 180.0
   },
@@ -29198,7 +29198,7 @@
     "lng": 26.72846,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -29565,7 +29565,7 @@
     "lng": 24.783182,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -32042,9 +32042,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.1,
-        "hourly_equivalent": 0.2,
-        "raw": "0.1 EUR / 30 min",
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32060,7 +32060,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 0.2,
+    "hourly_rate": 2.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32076,7 +32076,7 @@
     "lng": 24.725561,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -32086,9 +32086,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 3.0,
-        "hourly_equivalent": 6.0,
-        "raw": "3 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32139,7 +32139,7 @@
         ]
       ]
     ],
-    "hourly_rate": 6.0,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32387,9 +32387,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.75,
-        "hourly_equivalent": 1.5,
-        "raw": "0.75 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32405,7 +32405,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 1.5,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32674,9 +32674,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32711,7 +32711,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 4.0,
     "monthly_rate": null
   },
@@ -32892,7 +32892,7 @@
     "lng": 24.747513,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -33672,7 +33672,7 @@
         "name": "Kuukaart",
         "price": 119.0,
         "max_count": 250,
-        "available_count": 101
+        "available_count": 100
       }
     ],
     "payment_methods": [],
@@ -33985,9 +33985,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -34056,7 +34056,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -34072,7 +34072,7 @@
     "lng": 24.750694,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -34082,9 +34082,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.0,
-        "hourly_equivalent": 2.0,
-        "raw": "1 EUR / 30 min",
+        "amount": 2.5,
+        "hourly_equivalent": 5.0,
+        "raw": "2.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -34119,7 +34119,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.0,
+    "hourly_rate": 5.0,
     "daily_rate": 10.0,
     "monthly_rate": null
   },
@@ -35360,9 +35360,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39377,7 +39377,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 3.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -39403,9 +39403,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -49454,7 +49454,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -50598,7 +50598,7 @@
     "lng": 24.73663,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -51625,9 +51625,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51678,7 +51678,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -55990,7 +55990,7 @@
     "lng": 26.722055,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -57140,9 +57140,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.25,
-        "hourly_equivalent": 0.5,
-        "raw": "0.25 EUR / 30 min",
+        "amount": 1.25,
+        "hourly_equivalent": 2.5,
+        "raw": "1.25 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -57158,7 +57158,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 0.5,
+    "hourly_rate": 2.5,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -64293,7 +64293,7 @@
     "lng": 24.637661,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -64303,9 +64303,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -64344,7 +64344,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 2.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -64483,7 +64483,7 @@
     "lng": 24.684578,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -64493,9 +64493,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -64584,7 +64584,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.0,
     "daily_rate": 5.0,
     "monthly_rate": null
   },
@@ -64600,7 +64600,7 @@
     "lng": 24.676176,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -64610,9 +64610,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -64671,7 +64671,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.0,
     "daily_rate": 5.0,
     "monthly_rate": null
   },
@@ -113948,9 +113948,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 41,
-      "free": 172,
-      "updated_at": "2026-12-16 11:15:06"
+      "occupied": 11,
+      "free": 202,
+      "updated_at": "2026-12-16 17:50:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114006,9 +114006,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 261,
-      "free": 44,
-      "updated_at": "2026-12-16 11:15:06"
+      "occupied": 143,
+      "free": 162,
+      "updated_at": "2026-12-16 17:50:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114064,9 +114064,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 214,
-      "free": 63,
-      "updated_at": "2026-12-16 11:15:07"
+      "occupied": 74,
+      "free": 203,
+      "updated_at": "2026-12-16 17:50:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114122,9 +114122,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 367,
-      "free": 103,
-      "updated_at": "2026-12-16 11:15:06"
+      "occupied": 126,
+      "free": 344,
+      "updated_at": "2026-12-16 17:50:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114180,9 +114180,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 665,
-      "free": 228,
-      "updated_at": "2026-12-16 11:15:05"
+      "occupied": 225,
+      "free": 668,
+      "updated_at": "2026-12-16 17:50:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114238,9 +114238,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 21,
-      "free": 508,
-      "updated_at": "2026-12-16 11:15:06"
+      "occupied": 14,
+      "free": 515,
+      "updated_at": "2026-12-16 17:50:42"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114299,9 +114299,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 329,
-      "free": 191,
-      "updated_at": "2026-12-16 11:15:06"
+      "occupied": 67,
+      "free": 453,
+      "updated_at": "2026-12-16 17:50:43"
     },
     "free_minutes": null,
     "currency": "EUR",
