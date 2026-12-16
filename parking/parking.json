@@ -113948,9 +113948,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 11,
-      "free": 202,
-      "updated_at": "2026-12-16 17:50:43"
+      "occupied": 1,
+      "free": 212,
+      "updated_at": "2026-12-16 21:30:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114006,9 +114006,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 143,
-      "free": 162,
-      "updated_at": "2026-12-16 17:50:43"
+      "occupied": 26,
+      "free": 279,
+      "updated_at": "2026-12-16 21:30:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114020,7 +114020,7 @@
         "hourly_equivalent": 3.0,
         "raw": "1.5 EUR / 30 minute",
         "restrictions": [
-          "M-Parkimine: EP90. 2 tundi tasuta parkimise algusaja fikseerimisel"
+          "M-Parkimine: EP90. 2 tundi tasuta parkimise algusaja fikseerimisel. Invaparkimiskohti: 3"
         ]
       },
       {
@@ -114030,7 +114030,7 @@
         "hourly_equivalent": null,
         "raw": "7 EUR / 24 hour",
         "restrictions": [
-          "M-Parkimine: EP90. 2 tundi tasuta parkimise algusaja fikseerimisel"
+          "M-Parkimine: EP90. 2 tundi tasuta parkimise algusaja fikseerimisel. Invaparkimiskohti: 3"
         ]
       }
     ],
@@ -114064,9 +114064,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 74,
-      "free": 203,
-      "updated_at": "2026-12-16 17:50:43"
+      "occupied": 38,
+      "free": 239,
+      "updated_at": "2026-12-16 21:30:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114122,9 +114122,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 126,
-      "free": 344,
-      "updated_at": "2026-12-16 17:50:42"
+      "occupied": 86,
+      "free": 384,
+      "updated_at": "2026-12-16 21:30:04"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114136,7 +114136,7 @@
         "hourly_equivalent": 4.0,
         "raw": "2 EUR / 30 minute",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 5"
         ]
       },
       {
@@ -114146,7 +114146,7 @@
         "hourly_equivalent": null,
         "raw": "17 EUR / 24 hour",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 5"
         ]
       }
     ],
@@ -114180,9 +114180,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 225,
-      "free": 668,
-      "updated_at": "2026-12-16 17:50:42"
+      "occupied": 99,
+      "free": 794,
+      "updated_at": "2026-12-16 21:30:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114194,7 +114194,7 @@
         "hourly_equivalent": 4.0,
         "raw": "2 EUR / 30 minute",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 8"
         ]
       },
       {
@@ -114204,7 +114204,7 @@
         "hourly_equivalent": null,
         "raw": "17 EUR / 24 hour",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 8"
         ]
       }
     ],
@@ -114238,9 +114238,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 14,
-      "free": 515,
-      "updated_at": "2026-12-16 17:50:42"
+      "occupied": 0,
+      "free": 529,
+      "updated_at": "2026-12-16 21:30:04"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114299,9 +114299,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 67,
-      "free": 453,
-      "updated_at": "2026-12-16 17:50:43"
+      "occupied": 22,
+      "free": 498,
+      "updated_at": "2026-12-16 21:30:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114313,7 +114313,7 @@
         "hourly_equivalent": 4.0,
         "raw": "2 EUR / 30 minute",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 8"
         ]
       },
       {
@@ -114323,7 +114323,7 @@
         "hourly_equivalent": null,
         "raw": "17 EUR / 24 hour",
         "restrictions": [
-          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee"
+          "M-parkimine EP335. Esimene tund tasuta. Kaamerad tuvastavad auto numbrimärgi ning parkimine algab ja lõpeb automaatselt. Unustasid tasuda? Seda saab teha ka 48 tunni jooksul pärast lahkumist. Kontrolli parkimise staatust ja loe lisaks: friida.europark.ee. Invaparkimiskohti: 8"
         ]
       }
     ],
