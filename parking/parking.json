@@ -32892,7 +32892,7 @@
     "lng": 24.747513,
     "url": null,
     "opened": null,
-    "is_open": false,
+    "is_open": true,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -50594,8 +50594,8 @@
     "name": "X71 Luise tn 2",
     "address": "Luise tn 2, Tallinn",
     "city": null,
-    "lat": 59.431454,
-    "lng": 24.73663,
+    "lat": 59.431427,
+    "lng": 24.736654,
     "url": null,
     "opened": null,
     "is_open": false,
@@ -50628,12 +50628,12 @@
     "polygons": [
       [
         [
-          59.43143996326725,
-          24.736572237364953
+          59.4314181378455,
+          24.736588330619043
         ],
         [
-          59.431465198893655,
-          24.73668354903907
+          59.43144200939988,
+          24.73670500671119
         ],
         [
           59.431540095734725,
@@ -50644,20 +50644,20 @@
           24.73669348159433
         ],
         [
-          59.43159998751165,
-          24.736653877101844
+          59.431599987511674,
+          24.73666058262438
         ],
         [
-          59.43167066393487,
-          24.736750268988317
+          59.431673392093,
+          24.73675429230184
         ],
         [
-          59.43175770912186,
-          24.736455058358615
+          59.43175770912188,
+          24.736485903762286
         ],
         [
-          59.431667424246804,
-          24.73633419131488
+          59.43165514753132,
+          24.736355648987
         ]
       ]
     ],
@@ -57254,7 +57254,7 @@
         "name": "Kuukaart",
         "price": 365.0,
         "max_count": 14,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -59129,7 +59129,7 @@
         "name": "Kuukaart",
         "price": 30.0,
         "max_count": 20,
-        "available_count": 17
+        "available_count": 16
       }
     ],
     "payment_methods": [],
@@ -67127,7 +67127,7 @@
         "name": "Kuukaart",
         "price": 90.0,
         "max_count": 40,
-        "available_count": 15
+        "available_count": 16
       }
     ],
     "payment_methods": [],
@@ -68953,7 +68953,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 40,
-        "available_count": 25
+        "available_count": 24
       }
     ],
     "payment_methods": [],
@@ -69746,8 +69746,8 @@
     "name": "X341 Toompuiestee 7",
     "address": "Toompuiestee 7, Tallinn",
     "city": null,
-    "lat": 59.43182,
-    "lng": 24.736187,
+    "lat": 59.431843,
+    "lng": 24.736185,
     "url": null,
     "opened": null,
     "is_open": true,
@@ -69780,12 +69780,12 @@
     "polygons": [
       [
         [
-          59.43175348501487,
-          24.736458754700486
+          59.431760305393105,
+          24.736469483536546
         ],
         [
-          59.43185139521314,
-          24.73613152520067
+          59.43185616946423,
+          24.73613554851419
         ],
         [
           59.43173954113777,
@@ -114023,9 +114023,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 45,
-      "free": 168,
-      "updated_at": "2026-12-18 10:15:05"
+      "occupied": 51,
+      "free": 162,
+      "updated_at": "2026-12-18 13:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114081,9 +114081,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 245,
-      "free": 60,
-      "updated_at": "2026-12-18 10:15:05"
+      "occupied": 279,
+      "free": 26,
+      "updated_at": "2026-12-18 13:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114139,9 +114139,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 148,
-      "free": 129,
-      "updated_at": "2026-12-18 10:15:05"
+      "occupied": 207,
+      "free": 70,
+      "updated_at": "2026-12-18 13:00:06"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114197,9 +114197,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 251,
-      "free": 219,
-      "updated_at": "2026-12-18 10:15:04"
+      "occupied": 266,
+      "free": 204,
+      "updated_at": "2026-12-18 13:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114255,9 +114255,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 454,
-      "free": 439,
-      "updated_at": "2026-12-18 10:15:05"
+      "occupied": 473,
+      "free": 420,
+      "updated_at": "2026-12-18 13:00:06"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114313,9 +114313,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 59,
-      "free": 470,
-      "updated_at": "2026-12-18 10:15:04"
+      "occupied": 55,
+      "free": 474,
+      "updated_at": "2026-12-18 13:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114374,9 +114374,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 215,
-      "free": 305,
-      "updated_at": "2026-12-18 10:15:05"
+      "occupied": 206,
+      "free": 314,
+      "updated_at": "2026-12-18 13:00:06"
     },
     "free_minutes": null,
     "currency": "EUR",
