@@ -114102,9 +114102,9 @@
     "capacity": 213,
     "occupancy": {
       "total": 213,
-      "occupied": 0,
-      "free": 213,
-      "updated_at": "2026-12-20 02:40:30"
+      "occupied": 3,
+      "free": 210,
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114162,7 +114162,7 @@
       "total": 305,
       "occupied": 17,
       "free": 288,
-      "updated_at": "2026-12-20 02:40:30"
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114220,7 +114220,7 @@
       "total": 277,
       "occupied": 28,
       "free": 249,
-      "updated_at": "2026-12-20 02:40:30"
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114276,9 +114276,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 79,
-      "free": 391,
-      "updated_at": "2026-12-20 02:40:30"
+      "occupied": 82,
+      "free": 388,
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114334,9 +114334,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 77,
-      "free": 816,
-      "updated_at": "2026-12-20 02:40:31"
+      "occupied": 81,
+      "free": 812,
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114392,9 +114392,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 0,
-      "free": 529,
-      "updated_at": "2026-12-20 02:40:30"
+      "occupied": 1,
+      "free": 528,
+      "updated_at": "2026-12-20 07:41:57"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114455,7 +114455,7 @@
       "total": 520,
       "occupied": 18,
       "free": 502,
-      "updated_at": "2026-12-20 02:40:30"
+      "updated_at": "2026-12-20 07:41:58"
     },
     "free_minutes": null,
     "currency": "EUR",
