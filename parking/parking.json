@@ -114102,9 +114102,9 @@
     "capacity": 229,
     "occupancy": {
       "total": 229,
-      "occupied": 3,
-      "free": 226,
-      "updated_at": "2026-12-20 18:13:01"
+      "occupied": 1,
+      "free": 228,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114160,9 +114160,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 49,
-      "free": 256,
-      "updated_at": "2026-12-20 18:13:01"
+      "occupied": 18,
+      "free": 287,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114218,9 +114218,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 33,
-      "free": 244,
-      "updated_at": "2026-12-20 18:13:02"
+      "occupied": 29,
+      "free": 248,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114276,9 +114276,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 85,
-      "free": 385,
-      "updated_at": "2026-12-20 18:13:01"
+      "occupied": 86,
+      "free": 384,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114334,9 +114334,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 96,
-      "free": 797,
-      "updated_at": "2026-12-20 18:13:02"
+      "occupied": 84,
+      "free": 809,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114392,9 +114392,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 4,
-      "free": 525,
-      "updated_at": "2026-12-20 18:13:01"
+      "occupied": 1,
+      "free": 528,
+      "updated_at": "2026-12-20 22:05:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114453,9 +114453,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 20,
-      "free": 500,
-      "updated_at": "2026-12-20 18:13:02"
+      "occupied": 18,
+      "free": 502,
+      "updated_at": "2026-12-20 22:05:44"
     },
     "free_minutes": null,
     "currency": "EUR",
