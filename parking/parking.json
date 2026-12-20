@@ -114099,12 +114099,12 @@
     "opened": null,
     "is_open": null,
     "parking_type": "Avatud parkla",
-    "capacity": 213,
+    "capacity": 229,
     "occupancy": {
-      "total": 213,
-      "occupied": 10,
-      "free": 203,
-      "updated_at": "2026-12-20 13:13:31"
+      "total": 229,
+      "occupied": 3,
+      "free": 226,
+      "updated_at": "2026-12-20 18:13:01"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114160,9 +114160,9 @@
     "capacity": 305,
     "occupancy": {
       "total": 305,
-      "occupied": 62,
-      "free": 243,
-      "updated_at": "2026-12-20 13:13:32"
+      "occupied": 49,
+      "free": 256,
+      "updated_at": "2026-12-20 18:13:01"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114218,9 +114218,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 31,
-      "free": 246,
-      "updated_at": "2026-12-20 13:13:32"
+      "occupied": 33,
+      "free": 244,
+      "updated_at": "2026-12-20 18:13:02"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114276,9 +114276,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 86,
-      "free": 384,
-      "updated_at": "2026-12-20 13:13:31"
+      "occupied": 85,
+      "free": 385,
+      "updated_at": "2026-12-20 18:13:01"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114334,9 +114334,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 91,
-      "free": 802,
-      "updated_at": "2026-12-20 13:13:32"
+      "occupied": 96,
+      "free": 797,
+      "updated_at": "2026-12-20 18:13:02"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114392,9 +114392,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 2,
-      "free": 527,
-      "updated_at": "2026-12-20 13:13:31"
+      "occupied": 4,
+      "free": 525,
+      "updated_at": "2026-12-20 18:13:01"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114455,7 +114455,7 @@
       "total": 520,
       "occupied": 20,
       "free": 500,
-      "updated_at": "2026-12-20 13:13:32"
+      "updated_at": "2026-12-20 18:13:02"
     },
     "free_minutes": null,
     "currency": "EUR",
