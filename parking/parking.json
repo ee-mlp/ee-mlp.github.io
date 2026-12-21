@@ -114104,7 +114104,7 @@
       "total": 229,
       "occupied": 0,
       "free": 229,
-      "updated_at": "2026-12-21 01:36:06"
+      "updated_at": "2026-12-21 04:42:36"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114157,12 +114157,12 @@
     "opened": null,
     "is_open": null,
     "parking_type": "Avatud parkla",
-    "capacity": 305,
+    "capacity": 332,
     "occupancy": {
-      "total": 305,
-      "occupied": 9,
-      "free": 296,
-      "updated_at": "2026-12-21 01:36:06"
+      "total": 332,
+      "occupied": 7,
+      "free": 325,
+      "updated_at": "2026-12-21 04:42:36"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114220,7 +114220,7 @@
       "total": 277,
       "occupied": 28,
       "free": 249,
-      "updated_at": "2026-12-21 01:36:06"
+      "updated_at": "2026-12-21 04:42:36"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114278,7 +114278,7 @@
       "total": 470,
       "occupied": 80,
       "free": 390,
-      "updated_at": "2026-12-21 01:36:06"
+      "updated_at": "2026-12-21 04:42:35"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114336,7 +114336,7 @@
       "total": 893,
       "occupied": 78,
       "free": 815,
-      "updated_at": "2026-12-21 01:36:06"
+      "updated_at": "2026-12-21 04:42:36"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114394,7 +114394,7 @@
       "total": 529,
       "occupied": 1,
       "free": 528,
-      "updated_at": "2026-12-21 01:36:05"
+      "updated_at": "2026-12-21 04:42:35"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114455,7 +114455,7 @@
       "total": 520,
       "occupied": 20,
       "free": 500,
-      "updated_at": "2026-12-21 01:36:06"
+      "updated_at": "2026-12-21 04:42:36"
     },
     "free_minutes": null,
     "currency": "EUR",
