@@ -29724,7 +29724,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 5,
-        "available_count": 3
+        "available_count": 4
       }
     ],
     "payment_methods": [],
@@ -33672,7 +33672,7 @@
         "name": "Kuukaart",
         "price": 119.0,
         "max_count": 250,
-        "available_count": 100
+        "available_count": 101
       }
     ],
     "payment_methods": [],
@@ -34721,7 +34721,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 40,
-        "available_count": 9
+        "available_count": 8
       }
     ],
     "payment_methods": [],
@@ -62568,7 +62568,7 @@
         "name": "Kuukaart",
         "price": 30.0,
         "max_count": 15,
-        "available_count": 3
+        "available_count": 2
       }
     ],
     "payment_methods": [],
@@ -62828,8 +62828,8 @@
     "name": "X240 Tartu mnt 63 (Marati Maja)",
     "address": "Tartu mnt 63, Tallinn",
     "city": null,
-    "lat": 59.430225,
-    "lng": 24.77367,
+    "lat": 59.430244,
+    "lng": 24.773447,
     "url": null,
     "opened": null,
     "is_open": true,
@@ -62862,36 +62862,44 @@
     "polygons": [
       [
         [
-          59.43023207020331,
-          24.774222266409307
+          59.430233434340415,
+          24.77426249954453
         ],
         [
-          59.43044828524401,
-          24.774479758474737
+          59.43045374175714,
+          24.77451462719193
         ],
         [
-          59.43026054655349,
-          24.775124159190565
+          59.43027145963938,
+          24.775161710116773
         ],
         [
-          59.430194641670866,
-          24.77505609813681
+          59.43014007608232,
+          24.775018547210603
         ],
         [
-          59.43029652562032,
-          24.774684947464376
+          59.43024468846932,
+          24.774633985493093
         ],
         [
-          59.429833910343746,
-          24.774163928363233
+          59.429776615862835,
+          24.77410760197392
         ],
         [
-          59.430215700554086,
-          24.773141336176305
+          59.42995766438647,
+          24.773652799907833
         ],
         [
-          59.43047829605521,
-          24.773545008633047
+          59.42998592781938,
+          24.7736942065095
+        ],
+        [
+          59.43019387434285,
+          24.77316547605744
+        ],
+        [
+          59.430493301450866,
+          24.773614746067434
         ]
       ]
     ],
@@ -69713,10 +69721,10 @@
     "source_id": "8990",
     "code": null,
     "name": "Krulli Kvartal",
-    "address": "Krulli tn 2B, 10412 Tallinn",
+    "address": "Krulli tn 2B, Tallinn",
     "city": null,
-    "lat": 59.44687,
-    "lng": 24.720713,
+    "lat": 59.44717,
+    "lng": 24.72083,
     "url": null,
     "opened": null,
     "is_open": true,
@@ -69819,7 +69827,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 160,
-        "available_count": 106
+        "available_count": 105
       }
     ],
     "payment_methods": [],
@@ -70111,6 +70119,73 @@
     ],
     "hourly_rate": 2.0,
     "daily_rate": 8.0,
+    "monthly_rate": null
+  },
+  {
+    "id": "snabb:9021",
+    "source": "snabb",
+    "source_id": "9021",
+    "code": "X342",
+    "name": "X342 Mustjõe tn 45",
+    "address": "Mustjõe tn 45, Tallinn",
+    "city": null,
+    "lat": 59.423256,
+    "lng": 24.684202,
+    "url": null,
+    "opened": null,
+    "is_open": true,
+    "parking_type": "PARKING",
+    "capacity": null,
+    "occupancy": null,
+    "free_minutes": 0,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "30 min",
+        "period_minutes": 30,
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
+        "restrictions": []
+      },
+      {
+        "duration": "24 h",
+        "period_minutes": 1440,
+        "amount": 5.0,
+        "hourly_equivalent": null,
+        "raw": "5 EUR / 24h",
+        "restrictions": []
+      }
+    ],
+    "monthly_passes": [],
+    "payment_methods": [],
+    "features": [],
+    "polygons": [
+      [
+        [
+          59.423503156955896,
+          24.684531184061413
+        ],
+        [
+          59.42291440964737,
+          24.683988036735897
+        ],
+        [
+          59.4229437449237,
+          24.683870019539242
+        ],
+        [
+          59.42353112731487,
+          24.684419872387295
+        ],
+        [
+          59.42352362307448,
+          24.684450047238713
+        ]
+      ]
+    ],
+    "hourly_rate": 1.0,
+    "daily_rate": 5.0,
     "monthly_rate": null
   },
   {
@@ -114323,9 +114398,9 @@
     "capacity": 203,
     "occupancy": {
       "total": 203,
-      "occupied": 60,
-      "free": 143,
-      "updated_at": "2026-12-23 10:30:05"
+      "occupied": 44,
+      "free": 159,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114381,9 +114456,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 153,
-      "free": 203,
-      "updated_at": "2026-12-23 10:30:05"
+      "occupied": 114,
+      "free": 242,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114439,9 +114514,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 106,
-      "free": 171,
-      "updated_at": "2026-12-23 10:30:06"
+      "occupied": 67,
+      "free": 210,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114497,9 +114572,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 187,
-      "free": 283,
-      "updated_at": "2026-12-23 10:30:05"
+      "occupied": 122,
+      "free": 348,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114555,9 +114630,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 276,
-      "free": 617,
-      "updated_at": "2026-12-23 10:30:06"
+      "occupied": 202,
+      "free": 691,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114613,9 +114688,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 24,
-      "free": 505,
-      "updated_at": "2026-12-23 10:30:04"
+      "occupied": 20,
+      "free": 509,
+      "updated_at": "2026-12-23 14:05:25"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114674,9 +114749,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 111,
-      "free": 409,
-      "updated_at": "2026-12-23 10:30:05"
+      "occupied": 71,
+      "free": 449,
+      "updated_at": "2026-12-23 14:05:26"
     },
     "free_minutes": null,
     "currency": "EUR",
