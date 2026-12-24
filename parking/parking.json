@@ -32674,9 +32674,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.75,
-        "hourly_equivalent": 1.5,
-        "raw": "0.75 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32711,7 +32711,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.5,
+    "hourly_rate": 0.0,
     "daily_rate": 4.0,
     "monthly_rate": null
   },
@@ -33602,7 +33602,7 @@
         "name": "Kuukaart",
         "price": 30.0,
         "max_count": 50,
-        "available_count": 35
+        "available_count": 34
       }
     ],
     "payment_methods": [],
@@ -35424,9 +35424,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.5,
-        "hourly_equivalent": 3.0,
-        "raw": "1.5 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39441,7 +39441,7 @@
         ]
       ]
     ],
-    "hourly_rate": 3.0,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -39467,9 +39467,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.75,
-        "hourly_equivalent": 1.5,
-        "raw": "0.75 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -49518,7 +49518,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.5,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -58929,7 +58929,7 @@
         "name": "Kuukaart",
         "price": 39.0,
         "max_count": 225,
-        "available_count": 48
+        "available_count": 46
       }
     ],
     "payment_methods": [],
@@ -59186,7 +59186,7 @@
         "name": "Kuukaart",
         "price": 30.0,
         "max_count": 20,
-        "available_count": 15
+        "available_count": 14
       }
     ],
     "payment_methods": [],
@@ -61420,7 +61420,7 @@
         "name": "Kuukaart",
         "price": 100.0,
         "max_count": 4,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -69827,7 +69827,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 160,
-        "available_count": 105
+        "available_count": 92
       }
     ],
     "payment_methods": [],
@@ -114400,7 +114400,7 @@
       "total": 203,
       "occupied": 5,
       "free": 198,
-      "updated_at": "2026-12-24 09:56:07"
+      "updated_at": "2026-12-24 14:09:27"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114456,9 +114456,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 49,
-      "free": 307,
-      "updated_at": "2026-12-24 09:56:07"
+      "occupied": 74,
+      "free": 282,
+      "updated_at": "2026-12-24 14:09:27"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114514,9 +114514,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 29,
-      "free": 248,
-      "updated_at": "2026-12-24 09:56:07"
+      "occupied": 31,
+      "free": 246,
+      "updated_at": "2026-12-24 14:09:28"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114574,7 +114574,7 @@
       "total": 470,
       "occupied": 83,
       "free": 387,
-      "updated_at": "2026-12-24 09:56:07"
+      "updated_at": "2026-12-24 14:09:27"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114630,9 +114630,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 84,
-      "free": 809,
-      "updated_at": "2026-12-24 09:56:07"
+      "occupied": 86,
+      "free": 807,
+      "updated_at": "2026-12-24 14:09:28"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114688,9 +114688,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 5,
-      "free": 524,
-      "updated_at": "2026-12-24 09:56:06"
+      "occupied": 6,
+      "free": 523,
+      "updated_at": "2026-12-24 14:09:27"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114749,9 +114749,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 18,
-      "free": 502,
-      "updated_at": "2026-12-24 09:56:07"
+      "occupied": 19,
+      "free": 501,
+      "updated_at": "2026-12-24 14:09:27"
     },
     "free_minutes": null,
     "currency": "EUR",
