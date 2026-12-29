@@ -32387,9 +32387,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.75,
-        "hourly_equivalent": 1.5,
-        "raw": "0.75 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32405,7 +32405,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 1.5,
+    "hourly_rate": 0.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32674,9 +32674,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32711,7 +32711,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 4.0,
     "monthly_rate": null
   },
@@ -32835,7 +32835,7 @@
         "name": "Kuukaart",
         "price": 79.0,
         "max_count": 35,
-        "available_count": 11
+        "available_count": 10
       }
     ],
     "payment_methods": [],
@@ -32892,7 +32892,7 @@
     "lng": 24.747513,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -33516,7 +33516,7 @@
         "name": "Kuukaart",
         "price": 40.0,
         "max_count": 25,
-        "available_count": 12
+        "available_count": 11
       }
     ],
     "payment_methods": [],
@@ -33672,7 +33672,7 @@
         "name": "Kuukaart",
         "price": 119.0,
         "max_count": 250,
-        "available_count": 101
+        "available_count": 100
       }
     ],
     "payment_methods": [],
@@ -33985,9 +33985,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -34056,7 +34056,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -34072,7 +34072,7 @@
     "lng": 24.750694,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -34082,9 +34082,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.25,
-        "hourly_equivalent": 2.5,
-        "raw": "1.25 EUR / 30 min",
+        "amount": 2.5,
+        "hourly_equivalent": 5.0,
+        "raw": "2.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -34119,7 +34119,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.5,
+    "hourly_rate": 5.0,
     "daily_rate": 10.0,
     "monthly_rate": null
   },
@@ -35424,9 +35424,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39441,7 +39441,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 3.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -39467,9 +39467,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -49518,7 +49518,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -50528,7 +50528,7 @@
         "name": "Kuukaart",
         "price": 80.0,
         "max_count": 10,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -50655,7 +50655,7 @@
     "lng": 24.736654,
     "url": null,
     "opened": null,
-    "is_open": true,
+    "is_open": false,
     "parking_type": "PARKING",
     "capacity": null,
     "occupancy": null,
@@ -51405,7 +51405,7 @@
         "name": "Kuukaart",
         "price": 49.0,
         "max_count": 300,
-        "available_count": 270
+        "available_count": 269
       }
     ],
     "payment_methods": [],
@@ -51682,9 +51682,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51735,7 +51735,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 3.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -51805,9 +51805,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.5,
-        "hourly_equivalent": 1.0,
-        "raw": "0.5 EUR / 30 min",
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51902,7 +51902,7 @@
         ]
       ]
     ],
-    "hourly_rate": 1.0,
+    "hourly_rate": 2.0,
     "daily_rate": 8.0,
     "monthly_rate": null
   },
@@ -54161,7 +54161,7 @@
         "name": "Kuukaart",
         "price": 55.0,
         "max_count": 10,
-        "available_count": 8
+        "available_count": 7
       }
     ],
     "payment_methods": [],
@@ -58929,7 +58929,7 @@
         "name": "Kuukaart",
         "price": 39.0,
         "max_count": 225,
-        "available_count": 46
+        "available_count": 45
       }
     ],
     "payment_methods": [],
@@ -60141,7 +60141,7 @@
         "name": "Kuukaart",
         "price": 40.0,
         "max_count": 20,
-        "available_count": 14
+        "available_count": 13
       }
     ],
     "payment_methods": [],
@@ -61420,7 +61420,7 @@
         "name": "Kuukaart",
         "price": 100.0,
         "max_count": 4,
-        "available_count": 1
+        "available_count": 0
       }
     ],
     "payment_methods": [],
@@ -67895,6 +67895,102 @@
     "monthly_rate": 150.0
   },
   {
+    "id": "snabb:6565",
+    "source": "snabb",
+    "source_id": "6565",
+    "code": "X500",
+    "name": "X500 Põhjaranna tee 14 veokite parkla",
+    "address": "Põhjaranna tee 14, Maardu",
+    "city": null,
+    "lat": 59.46365,
+    "lng": 24.981972,
+    "url": null,
+    "opened": null,
+    "is_open": true,
+    "parking_type": "PARKING",
+    "capacity": null,
+    "occupancy": null,
+    "free_minutes": 15,
+    "currency": "EUR",
+    "prices": [
+      {
+        "duration": "30 min",
+        "period_minutes": 30,
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
+        "restrictions": []
+      },
+      {
+        "duration": "24 h",
+        "period_minutes": 1440,
+        "amount": 8.0,
+        "hourly_equivalent": null,
+        "raw": "8 EUR / 24h",
+        "restrictions": []
+      }
+    ],
+    "monthly_passes": [
+      {
+        "name": "Kuukaart",
+        "price": 65.0,
+        "max_count": 10,
+        "available_count": 10
+      }
+    ],
+    "payment_methods": [],
+    "features": [],
+    "polygons": [
+      [
+        [
+          59.463334508021674,
+          24.98203920708541
+        ],
+        [
+          59.463334508021674,
+          24.98203920708541
+        ]
+      ],
+      [
+        [
+          59.462773028676736,
+          24.983208650215904
+        ],
+        [
+          59.46360161628067,
+          24.98182463036422
+        ],
+        [
+          59.46372733359545,
+          24.981607036157886
+        ],
+        [
+          59.46379853912999,
+          24.98171130703334
+        ],
+        [
+          59.46394640086131,
+          24.983228766783515
+        ],
+        [
+          59.463222758021764,
+          24.98366730795745
+        ],
+        [
+          59.46294746986035,
+          24.98509156094436
+        ],
+        [
+          59.46238325840398,
+          24.983833604916374
+        ]
+      ]
+    ],
+    "hourly_rate": 1.0,
+    "daily_rate": 8.0,
+    "monthly_rate": 65.0
+  },
+  {
     "id": "snabb:6590",
     "source": "snabb",
     "source_id": "6590",
@@ -69827,7 +69923,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 160,
-        "available_count": 90
+        "available_count": 92
       }
     ],
     "payment_methods": [],
@@ -114398,9 +114494,9 @@
     "capacity": 203,
     "occupancy": {
       "total": 203,
-      "occupied": 0,
-      "free": 203,
-      "updated_at": "2026-12-27 22:00:05"
+      "occupied": 30,
+      "free": 173,
+      "updated_at": "2026-12-29 17:43:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114456,9 +114552,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 18,
-      "free": 338,
-      "updated_at": "2026-12-27 22:00:05"
+      "occupied": 67,
+      "free": 289,
+      "updated_at": "2026-12-29 17:43:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114514,9 +114610,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 20,
-      "free": 257,
-      "updated_at": "2026-12-27 22:00:05"
+      "occupied": 86,
+      "free": 191,
+      "updated_at": "2026-12-29 17:43:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114572,9 +114668,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 80,
-      "free": 390,
-      "updated_at": "2026-12-27 22:00:05"
+      "occupied": 131,
+      "free": 339,
+      "updated_at": "2026-12-29 17:43:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114630,9 +114726,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 91,
-      "free": 802,
-      "updated_at": "2026-12-27 22:00:06"
+      "occupied": 134,
+      "free": 759,
+      "updated_at": "2026-12-29 17:43:44"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114688,9 +114784,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 2,
-      "free": 527,
-      "updated_at": "2026-12-27 22:00:04"
+      "occupied": 10,
+      "free": 519,
+      "updated_at": "2026-12-29 17:43:43"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114749,9 +114845,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 19,
-      "free": 501,
-      "updated_at": "2026-12-27 22:00:05"
+      "occupied": 68,
+      "free": 452,
+      "updated_at": "2026-12-29 17:43:44"
     },
     "free_minutes": null,
     "currency": "EUR",
