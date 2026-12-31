@@ -7145,16 +7145,6 @@
       {
         "duration": "1 month",
         "period_minutes": 43200,
-        "amount": 20.0,
-        "hourly_equivalent": null,
-        "raw": "20.00 EUR / 1 kuu",
-        "restrictions": [
-          "Terve päev"
-        ]
-      },
-      {
-        "duration": "1 month",
-        "period_minutes": 43200,
         "amount": 31.0,
         "hourly_equivalent": null,
         "raw": "31.00 EUR / 1 kuu",
@@ -7234,7 +7224,7 @@
     ],
     "hourly_rate": null,
     "daily_rate": null,
-    "monthly_rate": 20.0
+    "monthly_rate": 31.0
   },
   {
     "id": "europark:361",
@@ -29271,7 +29261,7 @@
         "name": "Kuukaart",
         "price": 45.0,
         "max_count": 20,
-        "available_count": 2
+        "available_count": 1
       }
     ],
     "payment_methods": [],
@@ -69468,7 +69458,7 @@
         "name": "Kuukaart",
         "price": 125.0,
         "max_count": 20,
-        "available_count": 20
+        "available_count": 19
       }
     ],
     "payment_methods": [],
@@ -69816,7 +69806,7 @@
     "source": "snabb",
     "source_id": "8990",
     "code": null,
-    "name": "Krulli Kvartal",
+    "name": "Krulli Kvartal X333; X339",
     "address": "Krulli tn 2B, Tallinn",
     "city": null,
     "lat": 59.44717,
@@ -69923,7 +69913,7 @@
         "name": "Kuukaart",
         "price": 60.0,
         "max_count": 160,
-        "available_count": 92
+        "available_count": 90
       }
     ],
     "payment_methods": [],
@@ -70139,11 +70129,11 @@
     "source": "snabb",
     "source_id": "8996",
     "code": "X341",
-    "name": "X341 Toompuiestee 7",
+    "name": "X341 Toompuiestee 7 (tõkkepuuga parkla)",
     "address": "Toompuiestee 7, Tallinn",
     "city": null,
-    "lat": 59.431843,
-    "lng": 24.736185,
+    "lat": 59.431705,
+    "lng": 24.736164,
     "url": null,
     "opened": null,
     "is_open": true,
@@ -114494,9 +114484,9 @@
     "capacity": 203,
     "occupancy": {
       "total": 203,
-      "occupied": 17,
-      "free": 186,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 5,
+      "free": 198,
+      "updated_at": "2026-12-31 14:58:31"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114552,9 +114542,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 126,
-      "free": 230,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 102,
+      "free": 254,
+      "updated_at": "2026-12-31 14:58:32"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114610,9 +114600,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 57,
-      "free": 220,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 33,
+      "free": 244,
+      "updated_at": "2026-12-31 14:58:32"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114668,9 +114658,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 105,
-      "free": 365,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 83,
+      "free": 387,
+      "updated_at": "2026-12-31 14:58:31"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114726,9 +114716,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 146,
-      "free": 747,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 102,
+      "free": 791,
+      "updated_at": "2026-12-31 14:58:32"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114784,9 +114774,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 9,
-      "free": 520,
-      "updated_at": "2026-12-31 13:38:14"
+      "occupied": 5,
+      "free": 524,
+      "updated_at": "2026-12-31 14:58:31"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114845,9 +114835,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 49,
-      "free": 471,
-      "updated_at": "2026-12-31 13:38:15"
+      "occupied": 30,
+      "free": 490,
+      "updated_at": "2026-12-31 14:58:32"
     },
     "free_minutes": null,
     "currency": "EUR",
