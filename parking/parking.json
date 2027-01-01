@@ -114484,9 +114484,9 @@
     "capacity": 203,
     "occupancy": {
       "total": 203,
-      "occupied": 1,
-      "free": 202,
-      "updated_at": "2027-01-01 02:40:30"
+      "occupied": 2,
+      "free": 201,
+      "updated_at": "2027-01-01 09:41:34"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114542,9 +114542,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 19,
-      "free": 337,
-      "updated_at": "2027-01-01 02:40:31"
+      "occupied": 27,
+      "free": 329,
+      "updated_at": "2027-01-01 09:41:35"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114602,7 +114602,7 @@
       "total": 277,
       "occupied": 25,
       "free": 252,
-      "updated_at": "2027-01-01 02:40:31"
+      "updated_at": "2027-01-01 09:41:35"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114658,9 +114658,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 80,
-      "free": 390,
-      "updated_at": "2027-01-01 02:40:30"
+      "occupied": 84,
+      "free": 386,
+      "updated_at": "2027-01-01 09:41:34"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114716,9 +114716,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 78,
-      "free": 815,
-      "updated_at": "2027-01-01 02:40:31"
+      "occupied": 81,
+      "free": 812,
+      "updated_at": "2027-01-01 09:41:35"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114774,9 +114774,9 @@
     "capacity": 529,
     "occupancy": {
       "total": 529,
-      "occupied": 0,
-      "free": 529,
-      "updated_at": "2027-01-01 02:40:30"
+      "occupied": 1,
+      "free": 528,
+      "updated_at": "2027-01-01 09:41:34"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114837,7 +114837,7 @@
       "total": 520,
       "occupied": 12,
       "free": 508,
-      "updated_at": "2027-01-01 02:40:31"
+      "updated_at": "2027-01-01 09:41:35"
     },
     "free_minutes": null,
     "currency": "EUR",
