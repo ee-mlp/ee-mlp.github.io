@@ -30152,7 +30152,7 @@
         "name": "Kuukaart",
         "price": 24.0,
         "max_count": 10,
-        "available_count": 3
+        "available_count": 2
       }
     ],
     "payment_methods": [],
@@ -32032,9 +32032,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.75,
-        "hourly_equivalent": 3.5,
-        "raw": "1.75 EUR / 30 min",
+        "amount": 1.0,
+        "hourly_equivalent": 2.0,
+        "raw": "1 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32050,7 +32050,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 3.5,
+    "hourly_rate": 2.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -32377,9 +32377,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 0.75,
+        "hourly_equivalent": 1.5,
+        "raw": "0.75 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -32395,7 +32395,7 @@
     "payment_methods": [],
     "features": [],
     "polygons": [],
-    "hourly_rate": 0.0,
+    "hourly_rate": 1.5,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -33975,9 +33975,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.5,
-        "hourly_equivalent": 3.0,
-        "raw": "1.5 EUR / 30 min",
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -34046,7 +34046,7 @@
         ]
       ]
     ],
-    "hourly_rate": 3.0,
+    "hourly_rate": 1.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -34711,7 +34711,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 40,
-        "available_count": 10
+        "available_count": 11
       }
     ],
     "payment_methods": [],
@@ -35414,9 +35414,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 0.0,
-        "hourly_equivalent": 0.0,
-        "raw": "0 EUR / 30 min",
+        "amount": 1.5,
+        "hourly_equivalent": 3.0,
+        "raw": "1.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -39431,7 +39431,7 @@
         ]
       ]
     ],
-    "hourly_rate": 0.0,
+    "hourly_rate": 3.0,
     "daily_rate": 0.0,
     "monthly_rate": null
   },
@@ -51672,9 +51672,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.5,
-        "hourly_equivalent": 3.0,
-        "raw": "1.5 EUR / 30 min",
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51725,7 +51725,7 @@
         ]
       ]
     ],
-    "hourly_rate": 3.0,
+    "hourly_rate": 1.0,
     "daily_rate": 25.0,
     "monthly_rate": null
   },
@@ -51795,9 +51795,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.0,
-        "hourly_equivalent": 2.0,
-        "raw": "1 EUR / 30 min",
+        "amount": 0.5,
+        "hourly_equivalent": 1.0,
+        "raw": "0.5 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -51892,7 +51892,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.0,
+    "hourly_rate": 1.0,
     "daily_rate": 8.0,
     "monthly_rate": null
   },
@@ -59694,9 +59694,9 @@
       {
         "duration": "30 min",
         "period_minutes": 30,
-        "amount": 1.0,
-        "hourly_equivalent": 2.0,
-        "raw": "1 EUR / 30 min",
+        "amount": 0.0,
+        "hourly_equivalent": 0.0,
+        "raw": "0 EUR / 30 min",
         "restrictions": []
       },
       {
@@ -59743,7 +59743,7 @@
         ]
       ]
     ],
-    "hourly_rate": 2.0,
+    "hourly_rate": 0.0,
     "daily_rate": 10.0,
     "monthly_rate": null
   },
@@ -62632,7 +62632,7 @@
         "name": "Kuukaart",
         "price": 35.0,
         "max_count": 10,
-        "available_count": 3
+        "available_count": 4
       }
     ],
     "payment_methods": [],
@@ -114486,7 +114486,7 @@
       "total": 203,
       "occupied": 3,
       "free": 200,
-      "updated_at": "2027-01-02 12:00:05"
+      "updated_at": "2027-01-02 14:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114542,9 +114542,9 @@
     "capacity": 356,
     "occupancy": {
       "total": 356,
-      "occupied": 116,
-      "free": 240,
-      "updated_at": "2027-01-02 12:00:05"
+      "occupied": 90,
+      "free": 266,
+      "updated_at": "2027-01-02 14:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114600,9 +114600,9 @@
     "capacity": 277,
     "occupancy": {
       "total": 277,
-      "occupied": 29,
-      "free": 248,
-      "updated_at": "2027-01-02 12:00:06"
+      "occupied": 33,
+      "free": 244,
+      "updated_at": "2027-01-02 14:00:06"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114658,9 +114658,9 @@
     "capacity": 470,
     "occupancy": {
       "total": 470,
-      "occupied": 71,
-      "free": 399,
-      "updated_at": "2027-01-02 12:00:05"
+      "occupied": 69,
+      "free": 401,
+      "updated_at": "2027-01-02 14:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114716,9 +114716,9 @@
     "capacity": 893,
     "occupancy": {
       "total": 893,
-      "occupied": 91,
-      "free": 802,
-      "updated_at": "2027-01-02 12:00:06"
+      "occupied": 86,
+      "free": 807,
+      "updated_at": "2027-01-02 14:00:06"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114776,7 +114776,7 @@
       "total": 529,
       "occupied": 6,
       "free": 523,
-      "updated_at": "2027-01-02 12:00:05"
+      "updated_at": "2027-01-02 14:00:04"
     },
     "free_minutes": null,
     "currency": "EUR",
@@ -114835,9 +114835,9 @@
     "capacity": 520,
     "occupancy": {
       "total": 520,
-      "occupied": 21,
-      "free": 499,
-      "updated_at": "2027-01-02 12:00:06"
+      "occupied": 22,
+      "free": 498,
+      "updated_at": "2027-01-02 14:00:05"
     },
     "free_minutes": null,
     "currency": "EUR",
